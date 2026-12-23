@@ -1751,3 +1751,24 @@ img.gift-box-cover {
     transition: none;
   }
 }
+/* Keep the fold in the empty gutter between the photo and the greeting. */
+@media (min-width: 721px) {
+  .card-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(44px, 6vw, 82px);
+  }
+  .card-kicker,
+  .card-date,
+  .card-body,
+  .card-footer {
+    padding-left: clamp(14px, 2vw, 26px);
+  }
+}
+@media (max-width: 720px) {
+  .card-kicker,
+  .card-date,
+  .card-body,
+  .card-footer {
+    padding-left: 0;
+  }
+}
