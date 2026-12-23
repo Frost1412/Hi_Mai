@@ -1,0 +1,348 @@
+:root {
+  /* Organic Anchor Palette */
+  --bg-moss: #485428;
+  --bg-deep-moss: #36401e;
+  --surface-sand: #E8DCC7;
+  --surface-oat: #D4B895;
+  --accent-terracotta: #C66B3D;
+  --accent-terracotta-deep: #A9552B;
+  --accent-ochre: #C08E3A;
+  --accent-sage: #8B9D83;
+  --accent-clay: #B08B6E;
+  --ink-forest: #2A3219;
+  --ink-muted: #5A6244;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Epilogue', system-ui, -apple-system, sans-serif;
+
+  /* Structure & Motion */
+  --radius-card: 24px;
+  --radius-inner: 18px;
+  --radius-pill: 999px;
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink-forest);
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--bg-moss) 0%,
+    var(--bg-deep-moss) 100%
+  );
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2% Organic grain texture */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 5;
+}
+
+/* Snowfall canvas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Centered stage */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+/* =========================================================
+   State 1: Small Gate Card (centered with small access button)
+   ========================================================= */
+.gate-card {
+  width: min(340px, 90vw);
+  background: var(--surface-sand);
+  border: 1px solid rgba(176, 139, 110, 0.45);
+  border-radius: var(--radius-card);
+  padding: 32px 26px 28px;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(28, 34, 14, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition:
+    opacity 420ms var(--ease-organic),
+    transform 420ms var(--ease-organic);
+}
+
+.gate-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.94) translateY(8px);
+  pointer-events: none;
+}
+
+.gate-card.is-hidden {
+  display: none;
+}
+
+.gate-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: var(--surface-oat);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  animation: gentle-breathe 4.2s ease-in-out infinite;
+}
+
+.gate-recipient {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink-forest);
+}
+
+.gate-hint {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.access-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent-terracotta);
+  color: var(--surface-sand);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(198, 107, 61, 0.32);
+  transition:
+    background-color 280ms var(--ease-organic),
+    transform 280ms var(--ease-organic),
+    box-shadow 280ms var(--ease-organic);
+}
+
+.access-btn:hover {
+  background: var(--accent-terracotta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(198, 107, 61, 0.38);
+}
+
+.access-btn:active {
+  transform: translateY(0);
+}
+
+.access-btn:focus-visible,
+.close-btn:focus-visible {
+  outline: 2px solid var(--accent-ochre);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   State 2: Vertical Rectangular Christmas Card (Portrait)
+   ========================================================= */
+.christmas-card {
+  /* Vertical rectangular proportions */
+  width: min(390px, 90vw);
+  aspect-ratio: 5 / 8;
+  max-height: 88dvh;
+  background: var(--surface-sand);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  box-shadow: 0 28px 64px rgba(24, 30, 12, 0.42);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.92) translateY(18px);
+  transition:
+    opacity 500ms var(--ease-organic),
+    transform 500ms var(--ease-organic);
+}
+
+.christmas-card.is-hidden {
+  display: none;
+}
+
+.christmas-card.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.card-inner-frame {
+  flex: 1;
+  border: 1.5px solid rgba(176, 139, 110, 0.55);
+  border-radius: var(--radius-inner);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(212, 184, 149, 0.18) 0%,
+    rgba(232, 220, 199, 0.4) 45%,
+    rgba(212, 184, 149, 0.22) 100%
+  );
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(176, 139, 110, 0.35);
+}
+
+.card-date {
+  font-family: var(--font-display);
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.card-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.botanical-svg {
+  width: min(200px, 56%);
+  height: auto;
+  animation: gentle-breathe 5s ease-in-out infinite;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  padding: 4px 4px;
+}
+
+.card-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 1.6rem);
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.card-message {
+  font-size: clamp(0.92rem, 2.5vw, 0.98rem);
+  line-height: 1.65;
+  color: var(--ink-forest);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(176, 139, 110, 0.35);
+}
+
+.card-signoff {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.close-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(176, 139, 110, 0.65);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 260ms var(--ease-organic),
+    color 260ms var(--ease-organic),
+    border-color 260ms var(--ease-organic);
+}
+
+.close-btn:hover {
+  background: var(--surface-oat);
+  color: var(--ink-forest);
+  border-color: var(--accent-clay);
+}
+
+@keyframes gentle-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+@media (max-height: 620px) {
+  .christmas-card {
+    aspect-ratio: auto;
+    min-height: 460px;
+  }
+  .card-inner-frame {
+    padding: 16px 18px;
+  }
+  .botanical-svg {
+    width: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

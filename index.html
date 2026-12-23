@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Giáng Sinh — Gửi Xuân Mai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle organic grain overlay (1-3% opacity) -->
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="organic-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#organic-grain)" />
+  </svg>
+
+  <!-- Gentle winter snowfall canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- State 1: Small prompt card with centered access button -->
+    <section
+      id="gate-card"
+      class="gate-card"
+      aria-labelledby="gate-title"
+    >
+      <div class="gate-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+          <path
+            d="M24 6C24 6 19 15 13 20C17 20 20 19.5 24 18C28 19.5 31 20 35 20C29 15 24 6 24 6Z"
+            fill="#606C38"
+          />
+          <path
+            d="M24 15C24 15 17 25 10 31C15 31 19.5 30 24 28C28.5 30 33 31 38 31C31 25 24 15 24 15Z"
+            fill="#8B9D83"
+          />
+          <circle cx="24" cy="6" r="2.5" fill="#C08E3A" />
+          <circle cx="19" cy="24" r="2" fill="#C66B3D" />
+          <circle cx="29" cy="26" r="2" fill="#C66B3D" />
+          <rect x="22" y="29" width="4" height="8" rx="2" fill="#B08B6E" />
+        </svg>
+      </div>
+
+      <p class="gate-recipient">Gửi Xuân Mai</p>
+      <h1 id="gate-title" class="gate-title">
+        Có một tấm thiệp Giáng Sinh nhỏ dành riêng cho bạn.
+      </h1>
+      <p class="gate-hint">Nhấn nút bên dưới để mở thiệp</p>
+
+      <button
+        id="open-card-btn"
+        class="access-btn"
+        type="button"
+      >
+        <span>Mở thiệp</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path
+            d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </section>
+
+    <!-- State 2: Vertical rectangular Christmas card -->
+    <article
+      id="christmas-card"
+      class="christmas-card is-hidden"
+      aria-labelledby="card-heading"
+      aria-hidden="true"
+    >
+      <div class="card-inner-frame">
+        <header class="card-header">
+          <span class="card-season">Giáng Sinh An Lành</span>
+          <span class="card-date">25 · 12</span>
+        </header>
+
+        <div class="card-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 150" class="botanical-svg" fill="none">
+            <!-- Soft oat halo -->
+            <circle cx="110" cy="72" r="56" fill="#D4B895" fill-opacity="0.45" />
+            <!-- Star -->
+            <path
+              d="M110 14L112.8 22.2L121.4 22.2L114.5 27.2L117.1 35.4L110 30.4L102.9 35.4L105.5 27.2L98.6 22.2L107.2 22.2L110 14Z"
+              fill="#C08E3A"
+            />
+            <!-- Layered botanical pine -->
+            <path
+              d="M110 34C110 34 94 56 80 68C90 68 100 66 110 62C120 66 130 68 140 68C126 56 110 34 110 34Z"
+              fill="#8B9D83"
+            />
+            <path
+              d="M110 52C110 52 88 78 70 92C83 92 96 89 110 84C124 89 137 92 150 92C132 78 110 52 110 52Z"
+              fill="#606C38"
+            />
+            <path
+              d="M110 72C110 72 82 102 60 118C77 118 93 114 110 108C127 114 143 118 160 118C138 102 110 72 110 72Z"
+              fill="#485428"
+            />
+            <!-- Trunk -->
+            <rect x="104" y="109" width="12" height="22" rx="6" fill="#B08B6E" />
+            <!-- Terracotta & ochre berries -->
+            <circle cx="96" cy="76" r="4" fill="#C66B3D" />
+            <circle cx="122" cy="64" r="3.5" fill="#C08E3A" />
+            <circle cx="127" cy="96" r="4.5" fill="#C66B3D" />
+            <circle cx="88" cy="103" r="3.5" fill="#C08E3A" />
+            <circle cx="110" cy="89" r="3.5" fill="#E8DCC7" />
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <h2 id="card-heading" class="card-greeting">Gửi Xuân Mai,</h2>
+          <p class="card-message">
+            Chúc Xuân Mai một mùa Giáng Sinh thật ấm áp, bình an và tràn ngập
+            niềm vui bên những người thân yêu.
+          </p>
+          <p class="card-message">
+            Mong những ngày cuối năm sẽ thật nhẹ nhàng, dịu êm và mang đến nhiều
+            điều tốt đẹp cho bạn.
+          </p>
+        </div>
+
+        <footer class="card-footer">
+          <p class="card-signoff">Thân mến.</p>
+          <button
+            id="close-card-btn"
+            class="close-btn"
+            type="button"
+            aria-label="Đóng thiệp"
+          >
+            Đóng thiệp
+          </button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
