@@ -128,6 +128,58 @@ a:focus-visible {
   height: 100%;
   pointer-events: none;
 }
+.snow-bank {
+  position: fixed;
+  z-index: 6;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 22vh;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(255, 253, 245, 0.72),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 8% 72%,
+      rgba(255, 255, 255, 0.8) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 18% 44%,
+      rgba(255, 255, 255, 0.72) 0 1.5px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 31% 82%,
+      rgba(255, 255, 255, 0.82) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 47% 54%,
+      rgba(255, 255, 255, 0.75) 0 1.5px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 64% 76%,
+      rgba(255, 255, 255, 0.8) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 79% 48%,
+      rgba(255, 255, 255, 0.76) 0 1.5px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 93% 70%,
+      rgba(255, 255, 255, 0.82) 0 1px,
+      transparent 2px
+    );
+  filter: blur(0.1px);
+}
 .topbar {
   position: relative;
   z-index: 12;
@@ -288,7 +340,10 @@ a:focus-visible {
   line-height: 1.7;
 }
 .gate-card {
-  width: min(410px, calc(100vw - 36px));
+  display: flex;
+  flex-direction: column;
+  width: min(430px, calc(100vw - 36px));
+  height: clamp(450px, 58vh, 590px);
   margin-top: clamp(23px, 4vh, 38px);
   padding: 11px;
   border: 1px solid rgba(255, 226, 164, 0.72);
@@ -323,6 +378,7 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  margin: 0 12px 10px;
 }
 .gate-ribbon span {
   height: 1px;
@@ -334,6 +390,11 @@ a:focus-visible {
 }
 .gate-inner {
   position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 22px 24px 21px;
   border: 1px solid rgba(189, 137, 55, 0.4);
   border-radius: 11px;
@@ -348,6 +409,20 @@ a:focus-visible {
   height: 180px;
   border-radius: 50%;
   background: rgba(241, 197, 109, 0.18);
+}
+.gate-inner::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 20px;
+  width: 1px;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(189, 39, 56, 0.3),
+    transparent
+  );
 }
 .gate-seal {
   display: grid;
@@ -467,8 +542,8 @@ a:focus-visible {
   z-index: 20;
   top: 50%;
   left: 50%;
-  width: min(430px, calc(100vw - 32px));
-  max-height: min(720px, calc(100svh - 32px));
+  width: min(940px, calc(100vw - 48px));
+  max-height: min(650px, calc(100svh - 42px));
   overflow: auto;
   transform: translate(-50%, -48%) scale(0.92) rotateX(7deg);
   opacity: 0;
@@ -492,6 +567,11 @@ a:focus-visible {
 }
 .card-inner {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(350px, 1.18fr);
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: clamp(24px, 5vw, 64px);
+  align-items: center;
   padding: 22px 25px 20px;
   border: 1px solid rgba(184, 137, 44, 0.54);
   border-radius: 11px;
@@ -532,6 +612,8 @@ a:focus-visible {
   font-size: 0.95rem;
 }
 .card-kicker {
+  grid-column: 2;
+  grid-row: 1;
   margin: 0;
   color: var(--pine-light);
   font-family: var(--display);
@@ -539,6 +621,8 @@ a:focus-visible {
   font-style: italic;
 }
 .card-date {
+  grid-column: 2;
+  grid-row: 2;
   margin: 5px 0 0;
   color: #b5863c;
   font-size: 0.67rem;
@@ -546,11 +630,13 @@ a:focus-visible {
   letter-spacing: 0.2em;
 }
 .card-wreath {
+  grid-column: 1;
+  grid-row: 1 / span 4;
   position: relative;
-  width: 138px;
-  height: 116px;
-  margin: 13px auto 3px;
-  border: 15px solid var(--pine);
+  width: min(250px, 100%);
+  height: 210px;
+  margin: auto;
+  border: 24px solid var(--pine);
   border-right-color: #2e7a5a;
   border-bottom-color: #24644a;
   border-radius: 50%;
@@ -558,73 +644,85 @@ a:focus-visible {
     inset 0 0 0 4px rgba(77, 157, 111, 0.36),
     0 7px 15px rgba(37, 76, 51, 0.12);
 }
+.card-wreath::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: rgba(184, 137, 44, 0.72);
+  content: "❄";
+  font-family: var(--display);
+  font-size: 4.5rem;
+  transform: translate(-50%, -50%);
+}
 .wreath-leaf {
   position: absolute;
-  width: 32px;
-  height: 11px;
+  width: 48px;
+  height: 15px;
   border-radius: 80% 10%;
   background: #287252;
   transform-origin: 0 50%;
 }
 .leaf-1 {
-  left: 2px;
-  top: 18px;
+  left: 1%;
+  top: 16%;
   transform: rotate(24deg);
 }
 .leaf-2 {
-  right: -19px;
-  top: 20px;
+  right: -16%;
+  top: 18%;
   transform: rotate(156deg);
 }
 .leaf-3 {
-  left: 16px;
-  bottom: -7px;
+  left: 13%;
+  bottom: -8%;
   transform: rotate(62deg);
 }
 .leaf-4 {
-  right: 3px;
-  bottom: -9px;
+  right: 3%;
+  bottom: -9%;
   transform: rotate(122deg);
 }
 .leaf-5 {
-  left: -11px;
-  top: 59px;
+  left: -10%;
+  top: 51%;
   transform: rotate(-40deg);
 }
 .leaf-6 {
-  right: -20px;
-  top: 59px;
+  right: -17%;
+  top: 51%;
   transform: rotate(214deg);
 }
 .wreath-berry {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--cranberry-bright);
   box-shadow: 0 1px 5px rgba(137, 18, 30, 0.32);
 }
 .berry-1 {
-  top: 4px;
-  left: 35px;
+  top: 4%;
+  left: 28%;
 }
 .berry-2 {
-  right: 20px;
-  top: 16px;
+  right: 15%;
+  top: 13%;
 }
 .berry-3 {
-  bottom: 8px;
-  left: 27px;
+  bottom: 7%;
+  left: 22%;
 }
 .wreath-bow {
   position: absolute;
   left: 50%;
-  bottom: -24px;
+  bottom: -31px;
   color: var(--cranberry);
-  font-size: 2rem;
+  font-size: 2.8rem;
   transform: translateX(-50%);
 }
 .card-body {
+  grid-column: 2;
+  grid-row: 3;
   position: relative;
   z-index: 1;
   margin-top: 19px;
@@ -650,6 +748,8 @@ a:focus-visible {
   line-height: 1.65;
 }
 .card-footer {
+  grid-column: 2;
+  grid-row: 4;
   position: relative;
   z-index: 1;
   display: flex;
@@ -762,6 +862,7 @@ noscript {
   }
   .gate-card {
     margin-top: 20px;
+    height: min(500px, calc(100svh - 190px));
   }
   .gate-inner {
     padding: 18px 17px;
@@ -788,7 +889,22 @@ noscript {
     border-width: 7px;
   }
   .card-inner {
+    display: flex;
+    flex-direction: column;
     padding: 17px 18px 16px;
+  }
+  .card-wreath {
+    width: 170px;
+    height: 145px;
+    margin: 13px auto 3px;
+    border-width: 18px;
+  }
+  .card-wreath::after {
+    font-size: 3.2rem;
+  }
+  .wreath-leaf {
+    width: 38px;
+    height: 12px;
   }
   .card-body p:not(.card-to) {
     font-size: 0.78rem;

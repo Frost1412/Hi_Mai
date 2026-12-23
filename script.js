@@ -45,6 +45,7 @@
   let musicPending = false;
   let ytLoading = false;
   const videoId = "yXQViqx6GMY";
+  const chorusStart = 24;
   function updateMusicUI(playing = false) {
     musicButton.setAttribute("aria-pressed", String(musicEnabled));
     musicButton.setAttribute(
@@ -57,9 +58,9 @@
         : "Nhạc khi mở thiệp"
       : "Nhạc đang tắt";
     musicButton.classList.toggle("is-playing", playing);
-    fallbackLink.hidden = !(cardOpen && musicEnabled && ytFailed);
+    fallbackLink.hidden = !(musicEnabled && ytFailed);
     musicHint.textContent = musicEnabled
-      ? "Nhạc sẽ bắt đầu sau khi bạn mở thiệp"
+      ? "Nhạc sẽ sẵn sàng ngay khi trang mở"
       : "Bạn có thể bật nhạc bất cứ lúc nào";
   }
   function loadYoutubeApi() {
@@ -78,7 +79,8 @@
         height: "200",
         width: "200",
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
+          start: chorusStart,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -90,13 +92,21 @@
         events: {
           onReady: () => {
             ytReady = true;
-            if (musicPending) startMusic();
+            if (musicEnabled || musicPending) startMusic();
           },
           onStateChange: (event) => {
             if (event.data === window.YT.PlayerState.PLAYING)
               updateMusicUI(true);
             if (event.data === window.YT.PlayerState.PAUSED)
               updateMusicUI(false);
+            if (event.data === window.YT.PlayerState.ENDED && musicEnabled) {
+              try {
+                event.target.seekTo(chorusStart, true);
+              } catch {
+                // If seeking is unavailable, the next play starts from the beginning.
+              }
+              event.target.playVideo();
+            }
           },
           onError: () => {
             ytFailed = true;
@@ -107,7 +117,7 @@
     };
   }
   function startMusic() {
-    if (!musicEnabled || !cardOpen) return;
+    if (!musicEnabled) return;
     if (!ytReady || !ytPlayer) {
       musicPending = true;
       loadYoutubeApi();
@@ -116,6 +126,11 @@
     try {
       ytPlayer.unMute();
       ytPlayer.setVolume(78);
+      try {
+        ytPlayer.seekTo(chorusStart, true);
+      } catch {
+        // Continue from the beginning when the player cannot seek.
+      }
       ytPlayer.playVideo();
       musicPending = false;
     } catch {
@@ -136,11 +151,12 @@
   }
   musicButton.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
-    if (musicEnabled && cardOpen) startMusic();
+    if (musicEnabled) startMusic();
     else if (!musicEnabled) stopMusic();
     updateMusicUI(false);
   });
   updateMusicUI(false);
+  loadYoutubeApi();
 
   function openCard() {
     cardOpen = true;
@@ -163,7 +179,6 @@
   }
   function closeCard() {
     cardOpen = false;
-    stopMusic();
     card.classList.remove("is-visible");
     card.setAttribute("aria-hidden", "true");
     cardBackdrop.setAttribute("aria-hidden", "true");
@@ -189,7 +204,7 @@
   const flakes = [];
   let width = 0;
   let height = 0;
-  const flakeCount = prefersReducedMotion ? 36 : 105;
+  const flakeCount = prefersReducedMotion ? 70 : 220;
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
@@ -203,11 +218,11 @@
     return {
       x: Math.random() * width,
       y: initial ? Math.random() * height : -15,
-      r: 1 + depth * 3,
-      speed: 0.38 + depth * 1.1,
-      drift: 0.2 + depth * 0.7,
+      r: 1.2 + depth * 3.8,
+      speed: 0.48 + depth * 1.35,
+      drift: 0.25 + depth * 0.85,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.3 + depth * 0.58,
+      alpha: 0.42 + depth * 0.55,
     };
   }
   function drawSnow() {
