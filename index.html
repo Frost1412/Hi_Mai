@@ -89,16 +89,50 @@
           <p class="gate-kicker">Merry Christmas</p>
           <h2 id="gate-title">Tặng Xuân Mai</h2>
           <p class="gate-message">
-            Một tấm thiệp nhỏ được gói bằng ánh đèn, tuyết trắng và thật nhiều yêu
-            thương.
+            Một tấm thiệp nhỏ được gói bằng ánh đèn, tuyết trắng và thật nhiều
+            yêu thương.
           </p>
-          <button id="open-card-btn" class="primary-btn" type="button">
+          <button
+            id="open-card-btn"
+            class="primary-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="password-dialog"
+          >
             <span>Mở thiệp Dáng Xinh</span
             ><span class="btn-glyph" aria-hidden="true">↗</span>
           </button>
         </div>
       </section>
     </main>
+
+    <dialog
+      id="password-dialog"
+      class="password-dialog"
+      aria-labelledby="password-title"
+    >
+      <form id="password-form">
+        <h2 id="password-title">Mật khẩu bí mật</h2>
+        <label for="card-password">Nhập mật khẩu để mở thiệp</label>
+        <input
+          id="card-password"
+          type="password"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          aria-describedby="password-feedback"
+          required
+          autofocus
+        />
+        <p id="password-feedback" class="password-feedback" role="alert"></p>
+        <div class="password-actions">
+          <button id="cancel-password-btn" class="close-btn" type="button">
+            Quay lại
+          </button>
+          <button class="primary-btn" type="submit">Mở thiệp</button>
+        </div>
+      </form>
+    </dialog>
 
     <dialog
       id="christmas-card"
@@ -139,7 +173,7 @@
               <p>
                 Mong rằng giáng sinh năm nay của Mai sẽ thật vui vẻ, hạnh phúc!
                 Xin lỗi Mai và mọi người nhiều vì không được đón giáng sinh cùng
-                mọi người, hẹn mọi người một ngày gần nhất nhé heheh! 
+                mọi người, hẹn mọi người một ngày gần nhất nhé heheh!
               </p>
               <div class="card-footer">
                 <span class="card-signoff">From Mr.Kim - For Xuân Mi</span>

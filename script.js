@@ -10,6 +10,11 @@
   const gateGift = $("#gate-card .gift-box");
   const cardMessage = $(".card-body");
   const openButton = $("#open-card-btn");
+  const passwordDialog = $("#password-dialog");
+  const passwordForm = $("#password-form");
+  const passwordInput = $("#card-password");
+  const passwordFeedback = $("#password-feedback");
+  const cancelPasswordButton = $("#cancel-password-btn");
   const closeButton = $("#close-card-btn");
   const musicButton = $("#music-toggle-btn");
   const musicLabel = $("#music-toggle-label");
@@ -311,7 +316,46 @@
     });
     closingAnimation.onfinish = finishClosingCard;
   }
-  openButton.addEventListener("click", openCard);
+  const cardPassword = "xuân mi";
+  let wrongAttempts = 0;
+
+  openButton.addEventListener("click", () => passwordDialog.showModal());
+  cancelPasswordButton.addEventListener("click", () => passwordDialog.close());
+  passwordDialog.addEventListener("close", () => {
+    passwordForm.reset();
+    passwordInput.removeAttribute("aria-invalid");
+    if (!card.open) openButton.focus({ preventScroll: true });
+  });
+  passwordForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const entered = passwordInput.value.trim().normalize("NFC").toLowerCase();
+    if (!entered) {
+      passwordInput.focus();
+      return;
+    }
+
+    if (entered === cardPassword) {
+      wrongAttempts = 0;
+      passwordFeedback.textContent = "";
+      passwordDialog.close();
+      openCard();
+      return;
+    }
+
+    wrongAttempts += 1;
+    passwordInput.setAttribute("aria-invalid", "true");
+    if (wrongAttempts >= 5) {
+      passwordFeedback.textContent = `Mật khẩu là “${cardPassword}”.`;
+    } else if (wrongAttempts >= 3) {
+      passwordFeedback.textContent =
+        "Gợi ý: Tên Kim Định hay gọi Xuân Mai thay cho Xuân Mai.";
+    } else {
+      passwordFeedback.textContent = "Mật khẩu chưa đúng. Thử lại nhé!";
+    }
+    passwordInput.focus();
+    passwordInput.select();
+  });
+
   closeButton.addEventListener("click", closeCard);
   card.addEventListener("click", (event) => {
     if (event.target === card) closeCard();
