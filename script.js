@@ -7,39 +7,30 @@
   const cardLeaf = $(".card-leaf");
   const bookCover = $(".book-cover");
   const cardShade = $(".card-shade");
+  const gateGift = $("#gate-card .gift-box");
+  const cardMessage = $(".card-body");
   const openButton = $("#open-card-btn");
   const closeButton = $("#close-card-btn");
   const musicButton = $("#music-toggle-btn");
   const musicLabel = $("#music-toggle-label");
-  const musicHint = $("#gate-music-hint");
   const fallbackLink = $("#music-fallback-link");
   const motionPreference = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
-  const prefersReducedMotion = motionPreference.matches;
   const stackedCard = window.matchMedia("(max-width: 720px)");
 
-  const bulbColors = [
-    ["#ffe5a0", "#f7be4f", "rgba(247,190,79,.36)"],
-    ["#ff8b92", "#df3d4c", "rgba(223,61,76,.35)"],
-    ["#9bf1c1", "#39b777", "rgba(57,183,119,.3)"],
-    ["#fff0c4", "#e7a13b", "rgba(231,161,59,.34)"],
-  ];
   const garland = $("#garland");
-  for (let i = 0; i < 24; i += 1) {
+  const bulbCount = 21;
+  for (let i = 0; i < bulbCount; i += 1) {
     const bulb = document.createElement("span");
-    const [color, glow, soft] = bulbColors[i % bulbColors.length];
+    const position = i / (bulbCount - 1);
+    const dip = Math.sqrt(1 - (2 * position - 1) ** 2);
     bulb.className = "bulb";
-    bulb.style.setProperty("--left", `${(i / 23) * 100}%`);
-    bulb.style.setProperty(
-      "--top",
-      `${18 + Math.sin((i / 23) * Math.PI) * 31}px`,
-    );
-    bulb.style.setProperty("--color", color);
-    bulb.style.setProperty("--glow", glow);
-    bulb.style.setProperty("--glow-soft", soft);
-    bulb.style.setProperty("--duration", `${1.6 + (i % 5) * 0.28}s`);
-    bulb.style.setProperty("--delay", `${(i % 7) * -0.22}s`);
+    bulb.classList.toggle("bulb-rose", i % 4 === 2);
+    bulb.style.setProperty("--left", `${position * 100}%`);
+    bulb.style.setProperty("--dip", dip);
+    bulb.style.setProperty("--duration", `${3.2 + (i % 5) * 0.4}s`);
+    bulb.style.setProperty("--delay", `${(i % 7) * -0.47}s`);
     garland.appendChild(bulb);
   }
 
@@ -66,9 +57,6 @@
       : "Nhạc đang tắt";
     musicButton.classList.toggle("is-playing", playing);
     fallbackLink.hidden = !(musicEnabled && ytFailed);
-    musicHint.textContent = musicEnabled
-      ? "Nhạc sẽ sẵn sàng ngay khi trang mở"
-      : "Bạn có thể bật nhạc bất cứ lúc nào";
   }
   function loadYoutubeApi() {
     if (ytLoading || window.YT) return;
@@ -198,19 +186,44 @@
     card.classList.remove("is-opening");
   }
 
-  function openCard() {
-    if (card.open) return;
-    if (musicEnabled && !musicPlaying) resumeMusic();
-    card.showModal();
-    cardPages.scrollTop = 0;
-    gateCard.classList.add("is-covered");
+  function animateMobileOpening() {
+    const rise = "cubic-bezier(0.18, 0.76, 0.28, 1)";
+    const lift = "translateY(100dvh) scale(0.99)";
+    return [
+      cardBook.animate(
+        [
+          { transform: lift },
+          { transform: lift, offset: 0.14, easing: rise },
+          { transform: "none" },
+        ],
+        { duration: 660, fill: "both" },
+      ),
+      gateGift.animate(
+        [
+          { transform: "none", offset: 0, easing: rise },
+          { transform: "translateY(-9px) scale(1.05)", offset: 0.56 },
+          { transform: "none" },
+        ],
+        { duration: 370 },
+      ),
+      cardMessage.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 430, delay: 150, easing: rise, fill: "both" },
+      ),
+      cardShade.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 420,
+        easing: "ease-out",
+      }),
+    ];
+  }
 
-    if (motionPreference.matches) return;
-
-    const stacked = stackedCard.matches;
+  function animateDesktopOpening() {
     const gateBounds = gateCard.getBoundingClientRect();
     const bookBounds = cardBook.getBoundingClientRect();
-    const pageWidth = stacked ? bookBounds.width : bookBounds.width / 2;
+    const pageWidth = bookBounds.width / 2;
     const scaleX = gateBounds.width / pageWidth;
     const scaleY = gateBounds.height / bookBounds.height;
     // The closed cover sits over the right-hand page of the spread.
@@ -222,7 +235,6 @@
     const liftEnd = 0.38;
     const timing = { duration: 1060, fill: "both" };
 
-    card.classList.add("is-opening");
     const bookMotion = cardBook.animate(
       [
         {
@@ -238,46 +250,42 @@
       ],
       timing,
     );
-    const turnMotion = stacked
-      ? bookCover.animate(
-          [
-            { transform: "perspective(1100px) rotateX(0deg)", opacity: 1 },
-            {
-              transform: "perspective(1100px) rotateX(0deg)",
-              opacity: 1,
-              offset: liftEnd,
-              easing: turnEasing,
-            },
-            {
-              transform: "perspective(1100px) rotateX(-80deg)",
-              opacity: 1,
-              offset: 0.86,
-            },
-            { transform: "perspective(1100px) rotateX(-88deg)", opacity: 0 },
-          ],
-          timing,
-        )
-      : cardLeaf.animate(
-          [
-            { transform: "rotateY(180deg)" },
-            {
-              transform: "rotateY(180deg)",
-              offset: liftEnd,
-              easing: turnEasing,
-            },
-            { transform: "rotateY(0deg)" },
-          ],
-          timing,
-        );
-    openingAnimations = [
+    return [
       bookMotion,
-      turnMotion,
+      cardLeaf.animate(
+        [
+          { transform: "rotateY(180deg)" },
+          {
+            transform: "rotateY(180deg)",
+            offset: liftEnd,
+            easing: turnEasing,
+          },
+          { transform: "rotateY(0deg)" },
+        ],
+        timing,
+      ),
       cardShade.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 320,
         easing: "ease-out",
       }),
     ];
-    bookMotion.onfinish = clearOpeningAnimation;
+  }
+
+  function openCard() {
+    if (card.open) return;
+    if (musicEnabled && !musicPlaying) resumeMusic();
+    card.showModal();
+    cardPages.scrollTop = 0;
+
+    const stacked = stackedCard.matches;
+    gateCard.classList.toggle("is-covered", !stacked);
+    if (motionPreference.matches) return;
+
+    card.classList.add("is-opening");
+    openingAnimations = stacked
+      ? animateMobileOpening()
+      : animateDesktopOpening();
+    openingAnimations[0].onfinish = clearOpeningAnimation;
   }
 
   function finishClosingCard() {
@@ -318,49 +326,71 @@
   const flakes = [];
   let width = 0;
   let height = 0;
-  const flakeCount = prefersReducedMotion ? 70 : 220;
+  let lastFrame;
+  let snowFrame;
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const density = motionPreference.matches ? 17000 : 10000;
+    const flakeCount = Math.max(
+      24,
+      Math.min(140, Math.round((width * height) / density)),
+    );
+    if (flakes.length > flakeCount) flakes.length = flakeCount;
+    for (let i = 0; i < flakeCount; i += 1) flakes[i] = makeFlake(true);
   }
+
   function makeFlake(initial = false) {
-    const depth = Math.random();
+    const depth = Math.random() ** 2;
     return {
       x: Math.random() * width,
-      y: initial ? Math.random() * height : -15,
-      r: 1.2 + depth * 3.8,
-      speed: 0.48 + depth * 1.35,
-      drift: 0.25 + depth * 0.85,
+      y: initial ? Math.random() * height : -6,
+      r: 0.55 + depth * 2.25,
+      speed: 12 + depth * 33,
+      drift: 6 + depth * 13,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.42 + depth * 0.55,
+      alpha: 0.24 + depth * 0.42,
     };
   }
-  function drawSnow() {
+
+  function drawSnow(now) {
+    const seconds = motionPreference.matches
+      ? 0
+      : Math.min((now - (lastFrame ?? now)) / 1000, 0.04);
+    lastFrame = now;
     context.clearRect(0, 0, width, height);
     flakes.forEach((flake) => {
-      if (!prefersReducedMotion) {
-        flake.y += flake.speed;
-        flake.x += Math.sin(flake.y * 0.009 + flake.phase) * flake.drift;
-        if (flake.y > height + 12) {
-          flake.y = -12;
-          flake.x = Math.random() * width;
-        }
+      flake.y += flake.speed * seconds;
+      flake.x +=
+        Math.sin(flake.y * 0.011 + flake.phase) * flake.drift * seconds;
+      if (flake.y > height + 6) {
+        Object.assign(flake, makeFlake());
       }
       context.beginPath();
       context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
       context.fillStyle = `rgba(255,250,241,${flake.alpha})`;
       context.fill();
     });
-    if (!prefersReducedMotion) window.requestAnimationFrame(drawSnow);
+    if (!motionPreference.matches) {
+      snowFrame = window.requestAnimationFrame(drawSnow);
+    }
   }
-  if (context) {
+
+  function restartSnow() {
+    window.cancelAnimationFrame(snowFrame);
     resizeCanvas();
-    for (let i = 0; i < flakeCount; i += 1) flakes.push(makeFlake(true));
-    window.addEventListener("resize", resizeCanvas);
-    drawSnow();
+    lastFrame = undefined;
+    snowFrame = window.requestAnimationFrame(drawSnow);
+  }
+
+  if (context) {
+    restartSnow();
+    window.addEventListener("resize", restartSnow);
+    motionPreference.addEventListener("change", restartSnow);
   }
 })();
