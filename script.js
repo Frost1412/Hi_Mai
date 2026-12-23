@@ -197,10 +197,10 @@
               prefersReducedMotion ? 0 : 180,
             );
           },
-          prefersReducedMotion ? 0 : 780,
+          prefersReducedMotion ? 0 : 720,
         );
       },
-      prefersReducedMotion ? 0 : 120,
+      prefersReducedMotion ? 0 : 480,
     );
   }
   function closeCard() {

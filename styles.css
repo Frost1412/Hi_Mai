@@ -1028,6 +1028,19 @@ noscript {
   height: 162px;
   margin: 22px auto 18px;
 }
+img.gift-box {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 18px rgba(126, 30, 75, 0.3));
+}
+img.gift-box-gate {
+  width: 230px;
+  height: 170px;
+}
+img.gift-box-cover {
+  width: 238px;
+  height: 178px;
+}
 
 /* Inside spread with a real center fold and a future vertical photo slot */
 .card-inner {
@@ -1143,6 +1156,14 @@ noscript {
   .gift-box-cover {
     width: 166px;
     height: 138px;
+  }
+  img.gift-box-gate {
+    width: 205px;
+    height: 150px;
+  }
+  img.gift-box-cover {
+    width: 212px;
+    height: 158px;
   }
   .card-inner {
     display: flex;
@@ -1659,11 +1680,19 @@ noscript {
   margin: 0;
   transform: translate(-50%, -50%) scale(1.02) rotateY(0deg);
   pointer-events: none;
+  transition:
+    transform 0.48s var(--ease),
+    opacity 0.72s ease,
+    box-shadow 0.72s ease;
 }
 .gate-card.is-opening.is-flying {
   box-shadow: 0 20px 60px rgba(27, 4, 17, 0.25);
   opacity: 0.16;
   transform: translate(-50%, -50%) scale(1.02) rotateY(-166deg);
+  transition:
+    transform 0.72s var(--ease),
+    opacity 0.72s ease,
+    box-shadow 0.72s ease;
 }
 .gate-ribbon {
   color: #a42e61;
