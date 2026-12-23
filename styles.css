@@ -1,15 +1,15 @@
 :root {
-  --night: #071728;
-  --pine: #123f35;
-  --pine-light: #2f765a;
-  --cranberry: #bd2738;
-  --cranberry-bright: #e34751;
-  --gold: #f2c56d;
-  --gold-pale: #ffe8ad;
-  --snow: #fffaf1;
-  --ink: #25313a;
-  --paper: #fff9ee;
-  --paper-warm: #f7ead5;
+  --night: #281023;
+  --wine: #65213f;
+  --berry: #82264e;
+  --rose-dark: #713e56;
+  --gold: #edbe8b;
+  --gold-pale: #ffdfb8;
+  --snow: #fff7f1;
+  --paper: #fff7f4;
+  --paper-rose: #f4c9d8;
+  --foil: rgba(165, 100, 72, 0.48);
+  --modal-tint: rgba(43, 13, 35, 0.7);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --display: "Fraunces", Georgia, serif;
   --body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -38,6 +38,7 @@ a {
 }
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: rgba(164, 57, 101, 0.18);
 }
 button:focus-visible,
 a:focus-visible {
@@ -52,22 +53,35 @@ a:focus-visible {
 }
 .page-backdrop {
   z-index: 0;
-  background: url("assets/christmas-village.webp") center / cover no-repeat;
+}
+.page-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .vignette {
   z-index: 1;
   background:
     radial-gradient(
-      ellipse at 50% 58%,
-      rgba(252, 205, 157, 0.14),
-      transparent 47%
+      ellipse at 50% 56%,
+      rgba(253, 165, 192, 0.21),
+      transparent 53%
     ),
     linear-gradient(
       180deg,
-      rgba(7, 18, 35, 0.5),
-      transparent 37%,
-      rgba(6, 14, 30, 0.22)
+      rgba(31, 8, 24, 0.48),
+      transparent 42%,
+      rgba(40, 12, 31, 0.25)
     );
+}
+.vignette::after {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 215, 187, 0.27);
+  border-radius: 12px;
+  content: "";
 }
 .garland {
   --garland-sag: clamp(17px, 2.4vw, 33px);
@@ -185,7 +199,7 @@ a:focus-visible {
   padding: 8px 13px;
   border: 1px solid rgba(255, 232, 173, 0.35);
   border-radius: 999px;
-  background: rgba(8, 24, 39, 0.62);
+  background: rgba(50, 19, 42, 0.78);
   color: var(--snow);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(12px);
@@ -197,7 +211,7 @@ a:focus-visible {
 .music-toggle:hover {
   transform: translateY(-1px);
   border-color: var(--gold);
-  background: rgba(11, 35, 50, 0.8);
+  background: rgba(89, 29, 63, 0.94);
 }
 .music-toggle[aria-pressed="false"] {
   color: rgba(255, 250, 241, 0.7);
@@ -253,18 +267,42 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(20px, 3.8svh, 36px);
+  gap: clamp(18px, 3.35svh, 33px);
   min-height: calc(100svh - 88px);
-  padding: 18px 20px 46px;
+  padding: 12px 20px 43px;
   text-align: center;
 }
 .hero-copy {
   max-width: 720px;
-  text-shadow: 0 4px 28px rgba(2, 12, 26, 0.76);
+  text-shadow: 0 4px 28px rgba(32, 7, 26, 0.78);
+}
+.hero-flourish,
+.password-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-flourish::before,
+.hero-flourish::after,
+.password-flourish::before,
+.password-flourish::after {
+  width: clamp(25px, 6vw, 55px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  content: "";
+}
+.hero-flourish {
+  margin-bottom: 12px;
+  color: var(--gold-pale);
+  font-size: 1.15rem;
+  line-height: 1;
+  text-shadow: 0 0 13px rgba(247, 185, 164, 0.55);
 }
 .hero-copy h1 {
   margin: 0;
-  color: #fff9eb;
+  color: var(--snow);
   font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 4.65rem);
   font-weight: 600;
@@ -275,43 +313,62 @@ a:focus-visible {
 .hero-copy h1 em {
   display: block;
   margin-top: 4px;
-  color: var(--gold-pale);
-  font-size: 0.78em;
+  color: #ffcedd;
+  font-size: 0.79em;
   font-weight: 500;
 }
 .hero-intro {
   max-width: 420px;
   margin: 14px auto 0;
-  color: #f0e2d4;
+  color: #ffe8e5;
   font-size: clamp(0.82rem, 1.3vw, 0.94rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
 .gate-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: min(408px, 100%);
-  height: clamp(388px, 52svh, 510px);
+  width: min(420px, 100%);
+  height: clamp(390px, 51svh, 490px);
   margin: 0;
   padding: 11px;
-  border: 1px solid rgba(255, 226, 164, 0.72);
-  border-radius: 18px;
+  border: 1px solid #e8ab9f;
+  border-radius: 21px;
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 242, 240, 0.6),
+      rgba(221, 130, 161, 0.36)
+    ),
+    url("assets/pink-card-ornament.webp") center / 100% 100% no-repeat,
+    #edafc4;
+  color: var(--wine);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 247, 235, 0.35),
+    0 7px 0 -3px rgba(109, 41, 66, 0.65),
+    0 26px 65px rgba(44, 9, 33, 0.53),
+    0 0 42px rgba(255, 174, 193, 0.24);
 }
 .gate-ribbon {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--cranberry);
-  font-size: 0.65rem;
+  gap: 12px;
+  margin: 3px 12px 10px;
+  color: var(--wine);
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
-  margin: 0 12px 10px;
 }
 .gate-ribbon span {
-  height: 1px;
   flex: 1;
-  background: rgba(189, 39, 56, 0.26);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--foil));
+}
+.gate-ribbon span:last-child {
+  transform: scaleX(-1);
 }
 .gate-ribbon b {
   font-weight: 700;
@@ -320,82 +377,77 @@ a:focus-visible {
   position: relative;
   display: flex;
   flex: 1;
+  min-height: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 22px 24px 21px;
-  border: 1px solid rgba(189, 137, 55, 0.4);
-  border-radius: 11px;
+  padding: 20px 24px;
   overflow: hidden;
+  border: 1px solid var(--foil);
+  border-radius: 70px 70px 12px 12px / 39px 39px 12px 12px;
+  background: radial-gradient(
+    ellipse at 50% 32%,
+    #fffafa 0%,
+    rgba(255, 245, 245, 0.87) 40%,
+    rgba(255, 224, 232, 0.5) 100%
+  );
+  box-shadow: inset 0 0 0 4px rgba(255, 249, 242, 0.4);
 }
+.gate-inner::before,
 .gate-inner::after {
-  content: "";
   position: absolute;
-  right: -54px;
-  bottom: -66px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: rgba(241, 197, 109, 0.18);
+  top: 29%;
+  color: #a87560;
+  font-size: 1.1rem;
+  content: "\2727";
+  pointer-events: none;
 }
 .gate-inner::before {
-  position: absolute;
-  top: 20px;
-  bottom: 20px;
-  left: 20px;
-  width: 1px;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(189, 39, 56, 0.3),
-    transparent
-  );
+  left: 10%;
+}
+.gate-inner::after {
+  right: 10%;
 }
 .gate-kicker {
   margin: 0;
-  color: #b68232;
-  font-size: 0.68rem;
+  color: var(--berry);
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 .gate-card h2 {
-  position: relative;
-  z-index: 1;
-  margin: 4px 0 9px;
-  color: var(--cranberry);
-  font-family: var(--display);
-  font-size: 2rem;
-  font-weight: 600;
+  margin: 5px 0 9px;
+  color: var(--wine);
+  font: 600 clamp(1.9rem, 3.6vw, 2.45rem) / 1.1 var(--display);
+  letter-spacing: -0.035em;
 }
 .gate-message {
-  position: relative;
-  z-index: 1;
-  max-width: 300px;
-  margin: 0 auto 17px;
-  color: #5b625e;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  max-width: 290px;
+  margin: 0 auto 15px;
+  color: var(--rose-dark);
+  font-size: 0.82rem;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 .primary-btn {
   position: relative;
-  z-index: 1;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 11px 18px;
-  border: 1px solid #f4d38b;
+  padding: 10px 19px;
+  border: 1px solid #edba9f;
   border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    var(--cranberry-bright),
-    var(--cranberry)
-  );
-  color: white;
+  background: linear-gradient(180deg, #aa3b68, #792047);
+  color: #fff9f5;
   font-size: 0.83rem;
   font-weight: 700;
-  box-shadow: 0 10px 22px rgba(145, 26, 40, 0.25);
+  line-height: 1.35;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 221, 217, 0.41),
+    0 8px 18px rgba(115, 23, 69, 0.27);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -403,8 +455,11 @@ a:focus-visible {
 }
 .primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(145, 26, 40, 0.35);
-  filter: brightness(1.05);
+  box-shadow: 0 11px 22px rgba(115, 23, 69, 0.32);
+  filter: brightness(1.07);
+}
+.primary-btn:focus-visible {
+  outline-color: var(--berry);
 }
 .btn-glyph {
   color: var(--gold-pale);
@@ -427,7 +482,7 @@ noscript {
   padding: 10px 12px;
   border-radius: 8px;
   background: white;
-  color: var(--ink);
+  color: var(--wine);
   font-size: 0.8rem;
 }
 @keyframes glow {
@@ -448,16 +503,17 @@ noscript {
   }
 }
 @media (max-width: 720px) {
-  .page-backdrop {
-    background-position: 79% center;
-  }
   .vignette {
     background: linear-gradient(
       180deg,
-      rgba(7, 18, 35, 0.58),
-      transparent 46%,
-      rgba(6, 14, 30, 0.22)
+      rgba(38, 12, 31, 0.46),
+      rgba(53, 14, 40, 0.12) 48%,
+      rgba(42, 15, 33, 0.2)
     );
+  }
+  .vignette::after {
+    inset: 6px;
+    border-radius: 9px;
   }
   .garland {
     --garland-sag: 16px;
@@ -503,6 +559,10 @@ noscript {
   .hero-copy {
     max-width: 410px;
   }
+  .hero-flourish {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
   .hero-copy h1 {
     font-size: clamp(2rem, 8.5vw, 3.35rem);
   }
@@ -526,6 +586,30 @@ noscript {
   }
 }
 
+@media (max-width: 720px) and (max-height: 640px) {
+  .hero-shell {
+    gap: 14px;
+    padding-block: 10px 22px;
+  }
+  .hero-flourish {
+    margin-bottom: 6px;
+  }
+  .hero-intro {
+    margin-top: 8px;
+    font-size: 0.74rem;
+  }
+  .gate-card {
+    height: clamp(334px, 61svh, 370px);
+  }
+  .gate-inner {
+    padding: 12px 14px;
+  }
+  .gate-message {
+    margin-bottom: 12px;
+    line-height: 1.52;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -535,70 +619,6 @@ noscript {
     transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Pink paper for the greeting card cover. */
-.gate-card {
-  position: relative;
-  border-color: rgba(255, 213, 230, 0.92);
-  background:
-    radial-gradient(
-      circle at 50% 18%,
-      rgba(255, 255, 255, 0.48),
-      transparent 28%
-    ),
-    linear-gradient(150deg, #fff4f8 0%, #f9dce8 44%, #e8a9c5 100%);
-  color: #632342;
-  box-shadow:
-    0 28px 80px rgba(27, 4, 17, 0.48),
-    0 0 0 6px rgba(242, 151, 190, 0.16);
-  background-color: #f8dce8;
-  background-image:
-    linear-gradient(
-      150deg,
-      rgba(255, 244, 248, 0.74),
-      rgba(232, 169, 197, 0.6)
-    ),
-    url("assets/pink-card-ornament.webp");
-  background-position: center, center;
-  background-size:
-    cover,
-    100% 100%;
-}
-.gate-ribbon {
-  color: #a42e61;
-}
-.gate-ribbon span {
-  background: rgba(164, 46, 97, 0.42);
-}
-.gate-inner {
-  border-color: rgba(177, 45, 103, 0.38);
-  background: rgba(255, 248, 251, 0.72);
-}
-.gate-inner::after {
-  background: rgba(241, 130, 176, 0.2);
-}
-.gate-inner::before {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(177, 45, 103, 0.34),
-    transparent
-  );
-}
-.gate-kicker {
-  color: #a42e61;
-}
-.gate-card h2 {
-  color: #8f2858;
-}
-.gate-message {
-  color: #765267;
-}
-.primary-btn {
-  border-color: #f5b1ca;
-  background: linear-gradient(180deg, #e34f86, #b92d68);
-  box-shadow: 0 12px 24px rgba(145, 26, 82, 0.3);
 }
 
 .gift-box {
@@ -616,24 +636,41 @@ noscript {
 }
 
 .password-dialog {
-  width: min(390px, calc(100% - 32px));
+  width: min(408px, calc(100% - 32px));
   max-height: calc(100dvh - 24px);
-  padding: clamp(20px, 5vw, 30px);
+  padding: clamp(23px, 5vw, 33px);
   overflow: auto;
-  border: 1px solid #d5a881;
-  border-radius: 17px;
-  background: linear-gradient(150deg, #fff8f8, #f8dce8);
-  color: #632342;
-  box-shadow: 0 24px 64px rgba(24, 8, 24, 0.45);
+  border: 1px solid #e4ad9a;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 249, 246, 0.96),
+      rgba(251, 219, 231, 0.78)
+    ),
+    url("assets/pink-card-ornament.webp") center / 100% 100% no-repeat,
+    var(--paper-rose);
+  color: var(--wine);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 249, 244, 0.78),
+    0 24px 64px rgba(42, 9, 33, 0.6),
+    0 0 42px rgba(255, 173, 193, 0.18);
 }
 .password-dialog::backdrop {
-  background: rgba(15, 8, 24, 0.65);
+  background: var(--modal-tint);
   backdrop-filter: blur(7px);
 }
+.password-flourish {
+  margin-bottom: 10px;
+  color: #9c5e65;
+  line-height: 1;
+}
 .password-dialog h2 {
-  margin: 0 0 16px;
-  color: #862d56;
-  font: 600 1.8rem / 1.1 var(--display);
+  margin: 0 0 20px;
+  color: var(--wine);
+  font: 600 clamp(1.6rem, 5.5vw, 2rem) / 1.08 var(--display);
+  letter-spacing: -0.035em;
+  text-align: center;
 }
 .password-dialog label {
   display: block;
@@ -645,27 +682,34 @@ noscript {
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid #bd8ea4;
-  border-radius: 9px;
-  background: #fffafb;
-  color: #632342;
+  border: 1px solid #ac728d;
+  border-radius: 10px;
+  background: #fffaf8;
+  color: var(--wine);
   font: 1rem var(--body);
 }
 .password-dialog input:focus-visible {
-  outline: 2px solid #862d56;
+  outline: 2px solid var(--berry);
   outline-offset: 2px;
 }
+.password-dialog input::selection {
+  background: #f6c1d9;
+  color: var(--wine);
+}
 .password-dialog input[aria-invalid="true"] {
-  border-color: #a42e61;
+  border-color: var(--berry);
 }
 .password-feedback {
   margin: 0;
-  color: #783252;
+  color: var(--wine);
   font-size: 0.82rem;
   line-height: 1.5;
 }
 .password-feedback:not(:empty) {
-  margin-top: 12px;
+  margin-top: 13px;
+  padding: 8px 11px;
+  border-left: 2px solid #b16181;
+  background: rgba(255, 248, 243, 0.65);
 }
 .password-actions {
   display: flex;
@@ -677,13 +721,10 @@ noscript {
 .password-actions button {
   min-height: 44px;
 }
-.password-actions .primary-btn:focus-visible {
-  outline-color: #862d56;
-}
 
 @media (max-width: 720px) {
   .password-dialog {
-    margin: clamp(18px, 13svh, 110px) auto auto;
+    margin: clamp(14px, 8svh, 82px) auto auto;
   }
 }
 
@@ -710,7 +751,7 @@ noscript {
 .card-shade {
   position: absolute;
   inset: 0;
-  background: rgba(15, 8, 24, 0.65);
+  background: var(--modal-tint);
   backdrop-filter: blur(7px);
   pointer-events: none;
 }
@@ -723,11 +764,10 @@ noscript {
 }
 .card-pages {
   --paper-texture:
-    radial-gradient(ellipse at 50% 40%, #fff8f8 20%, transparent 100%),
     linear-gradient(
-      150deg,
-      rgba(255, 244, 246, 0.55),
-      rgba(247, 218, 228, 0.54)
+      152deg,
+      rgba(255, 249, 246, 0.97) 25%,
+      rgba(251, 222, 232, 0.82)
     ),
     url("assets/pink-card-ornament.webp");
   display: grid;
@@ -757,9 +797,6 @@ noscript {
   min-height: 0;
   margin: 0;
 }
-.cover-face .gate-inner {
-  min-height: 0;
-}
 .christmas-card.is-opening .card-page {
   pointer-events: none;
 }
@@ -767,15 +804,14 @@ noscript {
 .card-page {
   position: relative;
   min-height: 0;
-  background-color: #fae3eb;
+  background-color: var(--paper-rose);
   background-image: var(--paper-texture);
   background-size:
     cover,
-    cover,
     100% 100%;
   background-position: center;
-  color: #503a46;
-  box-shadow: 0 24px 64px rgba(28, 8, 20, 0.4);
+  color: #543047;
+  box-shadow: 0 24px 64px rgba(42, 9, 33, 0.5);
 }
 .card-page::before,
 .card-page::after {
@@ -785,8 +821,8 @@ noscript {
 }
 .card-page::before {
   inset: 12px;
-  border: 1px solid rgba(164, 112, 62, 0.36);
-  border-radius: 10px;
+  border: 1px solid var(--foil);
+  border-radius: 11px;
 }
 .card-photo-page {
   position: absolute;
@@ -794,25 +830,47 @@ noscript {
   place-items: center;
   padding: 28px;
   border-radius: 18px 0 0 18px;
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(255, 229, 234, 0.63),
+      rgba(231, 153, 182, 0.43)
+    ),
+    url("assets/pink-card-ornament.webp");
 }
 .card-photo-page::after {
   inset: 0 0 0 auto;
   width: 23px;
   background: linear-gradient(90deg, transparent, rgba(94, 44, 66, 0.15));
 }
+.photo-mat {
+  position: relative;
+  width: min(336px, 100%, calc(57dvh - 42px));
+  padding: 9px;
+  border: 1px solid #c99078;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff8ed, #eec2c9);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 246, 232, 0.65),
+    0 15px 34px rgba(106, 39, 67, 0.28);
+}
+.photo-mat::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 230, 200, 0.58);
+  border-radius: 7px;
+  content: "";
+  pointer-events: none;
+}
 .photo-slot {
   position: relative;
   isolation: isolate;
-  width: min(320px, 100%, calc(57dvh - 42px));
+  width: 100%;
   aspect-ratio: 3 / 4;
   margin: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 6px;
   background: #e6c6d1;
-  box-shadow:
-    0 0 0 4px #fdf2ed,
-    0 0 0 5px #c79d74,
-    0 15px 35px rgba(107, 47, 74, 0.26);
 }
 .photo-slot-image {
   /* Frame both people and the bouquet within the source portrait. */
@@ -841,7 +899,7 @@ noscript {
 .card-letter-page {
   display: flex;
   flex-direction: column;
-  padding: clamp(30px, 4.5vw, 58px);
+  padding: clamp(29px, 4vw, 53px);
   border-radius: 0 18px 18px 0;
   overflow: auto;
   scrollbar-width: thin;
@@ -864,41 +922,50 @@ noscript {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 140px;
-  margin: 0 0 15px;
-  color: #a47649;
-  font-size: 0.76rem;
+  max-width: 112px;
+  margin: 0 0 14px;
+  color: #a25b70;
+  font-size: 0.96rem;
 }
 .card-top-ornament span {
   flex: 1;
   height: 1px;
-  background: rgba(164, 118, 73, 0.5);
+  background: var(--foil);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 12px;
+  margin-bottom: 12px;
 }
 .card-kicker {
   margin: 0;
-  color: #853b60;
+  color: var(--berry);
   font-family: var(--display);
   font-size: 1.05rem;
   font-style: italic;
 }
 .card-date {
-  margin: 5px 0 16px;
-  color: #815837;
+  margin: 0;
+  color: var(--rose-dark);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.17em;
 }
 .card-body h2 {
   margin: 0;
-  color: #862d56;
+  color: var(--wine);
   font-family: var(--display);
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  line-height: 1.06;
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .card-to {
   margin: 14px 0 10px;
-  color: #7d3b60;
+  color: var(--berry);
   font-family: var(--display);
   font-size: 1.05rem;
   font-style: italic;
@@ -907,6 +974,7 @@ noscript {
   margin: 8px 0;
   font-size: 0.85rem;
   line-height: 1.68;
+  text-wrap: pretty;
 }
 .card-footer {
   display: flex;
@@ -915,31 +983,34 @@ noscript {
   gap: 10px;
   margin-top: 20px;
   padding-top: 12px;
-  border-top: 1px solid rgba(164, 118, 73, 0.36);
+  border-top: 1px solid var(--foil);
 }
 .card-signoff {
-  color: #862d56;
+  color: var(--berry);
   font-family: var(--display);
   font-size: 1rem;
   font-style: italic;
 }
 .close-btn {
+  flex-shrink: 0;
+  min-height: 44px;
   padding: 8px 13px;
-  border: 1px solid rgba(134, 45, 86, 0.44);
+  border: 1px solid rgba(130, 38, 78, 0.43);
   border-radius: 999px;
-  background: rgba(255, 250, 246, 0.8);
-  color: #783252;
+  background: var(--paper);
+  color: var(--wine);
   font-size: 0.75rem;
+  white-space: nowrap;
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 .close-btn:hover {
-  background: #862d56;
+  background: var(--berry);
   color: white;
 }
 .close-btn:focus-visible {
-  outline-color: #862d56;
+  outline-color: var(--berry);
 }
 
 @media (max-width: 720px) {
@@ -965,8 +1036,14 @@ noscript {
     border-radius: 17px;
     perspective: none;
     scrollbar-width: thin;
-    background-color: #fae3eb;
-    background-image: var(--paper-texture);
+    background-color: var(--paper-rose);
+    background-image:
+      radial-gradient(
+        ellipse at 50% 11%,
+        rgba(239, 157, 189, 0.46),
+        transparent 49%
+      ),
+      var(--paper-texture);
     background-size: 100% 100%;
     background-attachment: local;
   }
@@ -981,7 +1058,7 @@ noscript {
     padding: 27px 24px 18px;
     border-radius: 17px 17px 0 0;
   }
-  .photo-slot {
+  .photo-mat {
     width: min(242px, 100%);
   }
   .card-letter-page {
@@ -1000,7 +1077,7 @@ noscript {
   .card-top-ornament {
     margin-bottom: 10px;
   }
-  .card-date {
+  .card-meta {
     margin-bottom: 12px;
   }
   .card-footer {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071728" />
+    <meta name="theme-color" content="#35152b" />
     <meta
       name="description"
       content="Một lời chúc Giáng Sinh ấm áp gửi Xuân Mai."
@@ -14,7 +14,7 @@
       content="Một đêm Giáng Sinh thật ấm áp đang chờ bạn mở ra."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/christmas-village.webp" />
+    <meta property="og:image" content="assets/rose-christmas-village.webp" />
     <title>Merry Christmas — Gửi Xuân Mai</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,11 +22,20 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/christmas-village.webp" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="page-backdrop" aria-hidden="true"></div>
+    <picture class="page-backdrop" aria-hidden="true">
+      <source
+        media="(max-width: 720px) and (orientation: portrait)"
+        srcset="assets/rose-christmas-village-mobile.webp"
+      />
+      <img
+        src="assets/rose-christmas-village.webp"
+        alt=""
+        fetchpriority="high"
+      />
+    </picture>
     <div class="vignette" aria-hidden="true"></div>
     <div class="garland" id="garland" aria-hidden="true">
       <span class="garland-wire"></span>
@@ -68,6 +77,7 @@
 
     <main class="hero-shell">
       <section class="hero-copy" aria-labelledby="page-title">
+        <div class="hero-flourish" aria-hidden="true"><span>❄</span></div>
         <h1 id="page-title">Một đêm Giáng Sinh <em>thật ấm áp</em></h1>
         <p class="hero-intro">
           Giữa ánh đèn vàng và những bông tuyết đầu mùa, có một lời chúc nhỏ
@@ -112,6 +122,7 @@
       aria-labelledby="password-title"
     >
       <form id="password-form">
+        <div class="password-flourish" aria-hidden="true"><span>✦</span></div>
         <h2 id="password-title">Mật khẩu bí mật</h2>
         <label for="card-password">Nhập mật khẩu để mở thiệp</label>
         <input
@@ -146,24 +157,28 @@
           <div class="card-leaf">
             <div class="book-cover" aria-hidden="true" inert></div>
             <div class="card-page card-photo-page">
-              <figure class="photo-slot">
-                <img
-                  class="photo-slot-image"
-                  src="assets/xuan-mai-memory.jpg"
-                  width="1536"
-                  height="2048"
-                  alt="Ảnh kỷ niệm của hai người trong trang phục truyền thống, bên bó hoa ly hồng"
-                />
-              </figure>
+              <div class="photo-mat">
+                <figure class="photo-slot">
+                  <img
+                    class="photo-slot-image"
+                    src="assets/xuan-mai-memory.jpg"
+                    width="1536"
+                    height="2048"
+                    alt="Ảnh kỷ niệm của hai người trong trang phục truyền thống, bên bó hoa ly hồng"
+                  />
+                </figure>
+              </div>
             </div>
           </div>
           <section class="card-page card-letter-page">
             <div class="card-body">
               <div class="card-top-ornament" aria-hidden="true">
-                <span></span><b>✦</b><span></span>
+                <span></span><b>❄</b><span></span>
               </div>
-              <p class="card-kicker">Merry Christmas</p>
-              <p class="card-date">24 · 12 · 2026</p>
+              <div class="card-meta">
+                <p class="card-kicker">Merry Christmas</p>
+                <p class="card-date">24 · 12 · 2026</p>
+              </div>
               <h2 id="card-heading">Giáng Sinh dành tặng Dáng Xinh</h2>
               <p class="card-to">Gửi Xuân Mai,</p>
               <p id="card-message-one">
