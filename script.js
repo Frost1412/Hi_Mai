@@ -185,13 +185,13 @@
       () => {
         if (!cardOpen) return;
         gateCard.classList.add("is-flying");
+        card.classList.remove("is-hidden");
+        card.classList.add("is-visible", "is-opening", "is-open");
+        card.setAttribute("aria-hidden", "false");
         window.setTimeout(
           () => {
             if (!cardOpen) return;
             gateCard.classList.add("is-hidden");
-            card.classList.remove("is-hidden");
-            card.classList.add("is-visible", "is-opening", "is-open");
-            card.setAttribute("aria-hidden", "false");
             window.setTimeout(
               () => closeButton.focus({ preventScroll: true }),
               prefersReducedMotion ? 0 : 180,

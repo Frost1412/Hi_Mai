@@ -23,6 +23,8 @@ The latest pink-card opening fix is committed and pushed.
 
 - `styles.css` now contains a pink style override for the visible `gate-card`.
 - `assets/pink-card-ornament.webp` is the generated transparent luxury pink Christmas ornament overlay integrated into the cover and inside card.
+- The inside spread now has a center fold and a vertical photo placeholder on the left for a future Xuân Mai photo.
+- The visible cover uses a CSS pink gift box and the opening timeline reveals the inside card behind the flying cover to avoid a blank transition.
 - The gate card has `.is-opening` and `.is-flying` states that move it to the viewport center and rotate it away.
 - `script.js` now shows the dark backdrop immediately, animates the gate card, then reveals the inside card.
 - Music is not stopped or restarted when the card opens. `resumeMusic()` only helps when autoplay was blocked.
