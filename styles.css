@@ -913,6 +913,12 @@ noscript {
     margin-top: 11px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-card {
+    transition: none;
+  }
+}
 @media (max-height: 700px) and (min-width: 721px) {
   .hero-shell {
     padding-top: 38px;
@@ -1323,6 +1329,103 @@ noscript {
   .card-book,
   .book-cover,
   .card-inside {
+    transition: none;
+  }
+}
+
+/* The visible cover uses the same pink paper as the opening card. */
+.gate-card {
+  position: relative;
+  border-color: rgba(255, 213, 230, 0.92);
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 255, 255, 0.48),
+      transparent 28%
+    ),
+    linear-gradient(150deg, #fff4f8 0%, #f9dce8 44%, #e8a9c5 100%);
+  color: #632342;
+  box-shadow:
+    0 28px 80px rgba(27, 4, 17, 0.48),
+    0 0 0 6px rgba(242, 151, 190, 0.16);
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition:
+    transform 0.78s var(--ease),
+    opacity 0.72s ease,
+    box-shadow 0.72s ease;
+}
+.gate-card.is-opening {
+  position: fixed;
+  z-index: 21;
+  top: 50%;
+  left: 50%;
+  width: min(470px, calc(100vw - 28px));
+  height: min(650px, calc(100svh - 42px));
+  margin: 0;
+  transform: translate(-50%, -50%) scale(1.02) rotateY(0deg);
+  pointer-events: none;
+}
+.gate-card.is-opening.is-flying {
+  box-shadow: 0 20px 60px rgba(27, 4, 17, 0.25);
+  opacity: 0.16;
+  transform: translate(-50%, -50%) scale(1.02) rotateY(-166deg);
+}
+.gate-ribbon {
+  color: #a42e61;
+}
+.gate-ribbon span {
+  background: rgba(164, 46, 97, 0.42);
+}
+.gate-inner {
+  border-color: rgba(177, 45, 103, 0.38);
+  background: rgba(255, 248, 251, 0.24);
+}
+.gate-inner::after {
+  background: rgba(241, 130, 176, 0.2);
+}
+.gate-inner::before {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(177, 45, 103, 0.34),
+    transparent
+  );
+}
+.gate-seal {
+  border-color: rgba(255, 226, 238, 0.82);
+  background: radial-gradient(circle at 32% 26%, #f56c9f, #be326d 66%, #85224d);
+  box-shadow:
+    0 12px 26px rgba(139, 34, 79, 0.26),
+    0 0 0 8px rgba(189, 39, 88, 0.1);
+}
+.gate-kicker {
+  color: #a42e61;
+}
+.gate-card h2 {
+  color: #8f2858;
+}
+.gate-message {
+  color: #765267;
+}
+.primary-btn {
+  border-color: #f5b1ca;
+  background: linear-gradient(180deg, #e34f86, #b92d68);
+  box-shadow: 0 12px 24px rgba(145, 26, 82, 0.3);
+}
+.gate-hint {
+  color: #8e6077;
+}
+
+@media (max-width: 720px) {
+  .gate-card.is-opening {
+    width: min(420px, calc(100vw - 18px));
+    height: min(560px, calc(100svh - 26px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-card {
     transition: none;
   }
 }

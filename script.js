@@ -178,31 +178,29 @@
   function openCard() {
     cardOpen = true;
     if (musicEnabled && !musicPlaying) resumeMusic();
-    gateCard.classList.add("is-leaving");
+    cardBackdrop.classList.remove("is-hidden");
+    cardBackdrop.setAttribute("aria-hidden", "false");
+    gateCard.classList.add("is-opening");
     window.setTimeout(
       () => {
-        gateCard.classList.add("is-hidden");
-        cardBackdrop.classList.remove("is-hidden");
-        cardBackdrop.setAttribute("aria-hidden", "false");
-        card.classList.remove("is-hidden");
-        card.classList.remove("is-open", "is-opening");
-        card.setAttribute("aria-hidden", "false");
-        window.requestAnimationFrame(() => {
-          card.classList.add("is-visible");
-          const openInside = () => {
-            card.classList.add("is-opening");
+        if (!cardOpen) return;
+        gateCard.classList.add("is-flying");
+        window.setTimeout(
+          () => {
+            if (!cardOpen) return;
+            gateCard.classList.add("is-hidden");
+            card.classList.remove("is-hidden");
+            card.classList.add("is-visible", "is-opening", "is-open");
+            card.setAttribute("aria-hidden", "false");
             window.setTimeout(
-              () => {
-                card.classList.add("is-open");
-                closeButton.focus({ preventScroll: true });
-              },
-              prefersReducedMotion ? 0 : 760,
+              () => closeButton.focus({ preventScroll: true }),
+              prefersReducedMotion ? 0 : 180,
             );
-          };
-          window.setTimeout(openInside, prefersReducedMotion ? 0 : 180);
-        });
+          },
+          prefersReducedMotion ? 0 : 780,
+        );
       },
-      prefersReducedMotion ? 0 : 280,
+      prefersReducedMotion ? 0 : 120,
     );
   }
   function closeCard() {
@@ -214,7 +212,12 @@
       () => {
         card.classList.add("is-hidden");
         cardBackdrop.classList.add("is-hidden");
-        gateCard.classList.remove("is-hidden", "is-leaving");
+        gateCard.classList.remove(
+          "is-hidden",
+          "is-leaving",
+          "is-opening",
+          "is-flying",
+        );
         openButton.focus({ preventScroll: true });
       },
       prefersReducedMotion ? 0 : 360,
