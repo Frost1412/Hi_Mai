@@ -4,147 +4,611 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp Giáng Sinh — Gửi Xuân Mai</title>
+  <meta name="description" content="Tấm thiệp Giáng Sinh dành riêng cho Xuân Mai." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle organic grain overlay (1-3% opacity) -->
+  <!-- Subtle paper/night atmosphere grain -->
   <svg class="grain-overlay" aria-hidden="true">
-    <filter id="organic-grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+    <filter id="festive-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
       <feColorMatrix type="saturate" values="0" />
     </filter>
-    <rect width="100%" height="100%" filter="url(#organic-grain)" />
+    <rect width="100%" height="100%" filter="url(#festive-grain)" />
   </svg>
 
-  <!-- Gentle winter snowfall canvas -->
+  <!-- Twinkling stars & crescent moon in the sky -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="moon-svg" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffeab0" stop-opacity="0.48" />
+          <stop offset="55%" stop-color="#f2d282" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#f2d282" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="moon-body" x1="20%" y1="10%" x2="80%" y2="90%">
+          <stop offset="0%" stop-color="#fffbe6" />
+          <stop offset="65%" stop-color="#f5dc99" />
+          <stop offset="100%" stop-color="#dfb762" />
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#moon-halo)" />
+      <path
+        d="M68 24A34 34 0 1 0 94 74A28 28 0 1 1 68 24Z"
+        fill="url(#moon-body)"
+      />
+    </svg>
+    <div class="aurora-glow"></div>
+    <div class="stars-layer" id="stars-layer"></div>
+  </div>
+
+  <!-- Top twinkling Christmas string lights -->
+  <div class="top-lights" id="top-lights" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" class="lights-wire-svg">
+      <path d="M-10,12 Q180,76 360,18 Q540,78 720,20 Q900,78 1080,18 Q1260,76 1450,12" stroke="#182b27" stroke-width="2.6" fill="none" />
+      <path d="M-10,18 Q180,82 360,24 Q540,84 720,26 Q900,84 1080,24 Q1260,82 1450,18" stroke="#28473c" stroke-width="1.2" fill="none" opacity="0.65" />
+    </svg>
+    <div class="lights-bulbs" id="lights-bulbs"></div>
+  </div>
+
+  <!-- Falling snow canvas (full sky to ground, behind & layered with scene) -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
+  <!-- Top-right music toggle control (available right on page load) -->
+  <div class="music-bar">
+    <button
+      id="music-toggle-btn"
+      class="music-toggle"
+      type="button"
+      aria-pressed="true"
+      aria-label="Tắt nhạc Giáng Sinh"
+    >
+      <span class="music-icon-wrap" aria-hidden="true">
+        <!-- Sound ON icon -->
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="currentColor" fill-opacity="0.2" />
+          <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M18.5 5.5C21.3 8.3 21.3 15.7 18.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <!-- Sound OFF icon -->
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M16 9L21 15M21 9L16 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span id="music-toggle-label" class="music-label">Nhạc: Bật</span>
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+
+    <div id="now-playing-note" class="now-playing-note" hidden>
+      <span class="np-text">All I Want for Christmas Is You</span>
+      <a
+        id="music-fallback-link"
+        class="np-fallback"
+        href="https://www.youtube.com/watch?v=yXQViqx6GMY"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        Mở YouTube
+      </a>
+    </div>
+  </div>
+
+  <!-- Full-width Winter Wonderland ground scene (snowbanks, trees, snowman, gifts, lights) -->
+  <div class="winter-scene" aria-hidden="true">
+    <!-- Far misty evergreen treeline -->
+    <svg class="scene-treeline" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <g fill="#122e33" opacity="0.78">
+        <polygon points="30,180 60,78 90,180" />
+        <polygon points="75,180 118,52 160,180" />
+        <polygon points="155,180 188,92 222,180" />
+        <polygon points="245,180 282,70 318,180" />
+        <polygon points="355,180 382,108 410,180" />
+        <polygon points="465,180 495,98 525,180" />
+        <polygon points="595,180 622,118 650,180" />
+        <polygon points="760,180 788,112 816,180" />
+        <polygon points="895,180 928,88 962,180" />
+        <polygon points="1030,180 1068,72 1106,180" />
+        <polygon points="1165,180 1200,96 1235,180" />
+        <polygon points="1265,180 1306,58 1348,180" />
+        <polygon points="1355,180 1392,82 1430,180" />
+      </g>
+    </svg>
+
+    <!-- Back & mid rolling snow drifts (always full width) -->
+    <svg class="scene-snow-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="snow-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9dbe7" />
+          <stop offset="100%" stop-color="#9cb7ca" />
+        </linearGradient>
+        <linearGradient id="snow-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e3eef5" />
+          <stop offset="100%" stop-color="#bed3e2" />
+        </linearGradient>
+      </defs>
+      <path d="M0,108 Q220,56 460,104 T940,102 T1280,74 T1440,94 L1440,220 L0,220 Z" fill="url(#snow-back)" />
+      <path d="M0,136 Q280,92 560,136 T1080,122 T1440,132 L1440,220 L0,220 Z" fill="url(#snow-mid)" />
+    </svg>
+
+    <!-- LEFT FOREGROUND CLUSTER: Small pine + Large Christmas Tree + Gifts + Lantern -->
+    <svg class="scene-cluster cluster-left" viewBox="0 0 380 280" fill="none">
+      <defs>
+        <radialGradient id="lantern-glow-l" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe49d" stop-opacity="0.85" />
+          <stop offset="45%" stop-color="#f5b942" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#f5b942" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="star-glow-l" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#f0c050" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Small background pine -->
+      <g transform="translate(8, 86) scale(0.76)">
+        <rect x="62" y="160" width="18" height="30" rx="3" fill="#5e3a24" />
+        <path d="M71,22 C44,72 24,98 10,116 C38,108 55,105 71,103 C87,105 104,108 132,116 C118,98 98,72 71,22 Z" fill="#1e543e" />
+        <path d="M71,68 C38,120 14,148 0,168 C32,158 52,154 71,152 C90,154 110,158 142,168 C128,148 104,120 71,68 Z" fill="#174432" />
+        <path d="M16,112 C32,107 45,107 55,110 C42,116 28,118 12,118 Z" fill="#eaf2f7" />
+        <path d="M6,163 C28,157 45,157 58,160 C42,167 24,169 3,170 Z" fill="#eaf2f7" />
+        <circle cx="52" cy="96" r="3.8" fill="#ffe89c" class="tree-light l2" />
+        <circle cx="88" cy="138" r="3.8" fill="#ff7379" class="tree-light l1" />
+      </g>
+
+      <!-- Main Decorated Christmas Tree -->
+      <g transform="translate(84, 8)">
+        <ellipse cx="90" cy="240" rx="88" ry="14" fill="#90aec2" opacity="0.52" />
+        <rect x="77" y="206" width="26" height="36" rx="4" fill="#5e3a24" />
+        <rect x="81" y="206" width="8" height="36" fill="#774b30" opacity="0.6" />
+
+        <circle cx="90" cy="18" r="24" fill="url(#star-glow-l)" class="twinkle-slow" />
+        <path d="M90,2 L94.5,12.5 L106,13.5 L97,21 L99.8,32.2 L90,26 L80.2,32.2 L83,21 L74,13.5 L85.5,12.5 Z" fill="#f2c45a" stroke="#fff2be" stroke-width="1" />
+
+        <path d="M90,28 C72,62 56,78 46,92 C66,86 78,84 90,82 C102,84 114,86 134,92 C124,78 108,62 90,28 Z" fill="#235c45" />
+        <path d="M51,88 C62,84 68,83 75,85 C67,89 58,92 48,93 Z" fill="#eef5f9" />
+        <path d="M129,88 C118,84 112,83 105,85 C113,89 122,92 132,93 Z" fill="#dce9f1" />
+
+        <path d="M90,64 C64,104 42,126 26,144 C52,136 71,132 90,130 C109,132 128,136 154,144 C138,126 116,104 90,64 Z" fill="#1d513c" />
+        <path d="M31,139 C44,135 55,134 65,136 C54,141 42,144 28,145 Z" fill="#eef5f9" />
+        <path d="M149,139 C136,135 125,134 115,136 C126,141 138,144 152,145 Z" fill="#dce9f1" />
+
+        <path d="M90,108 C54,154 24,182 4,206 C38,196 64,191 90,189 C116,191 142,196 176,206 C156,182 126,154 90,108 Z" fill="#174533" />
+        <path d="M10,201 C28,196 42,195 56,198 C40,204 24,207 6,208 Z" fill="#eef5f9" />
+        <path d="M170,201 C152,196 138,195 124,198 C140,204 156,207 174,208 Z" fill="#dce9f1" />
+        <path d="M76,194 C88,191 96,191 106,194 C97,199 86,199 76,194 Z" fill="#eef5f9" opacity="0.9" />
+
+        <path d="M62,74 Q90,94 120,76" stroke="#e9bd5c" stroke-width="2.6" fill="none" opacity="0.92" />
+        <path d="M44,126 Q90,152 138,128" stroke="#e9bd5c" stroke-width="2.8" fill="none" opacity="0.92" />
+        <path d="M24,180 Q90,210 156,182" stroke="#e9bd5c" stroke-width="3" fill="none" opacity="0.92" />
+
+        <circle cx="76" cy="70" r="5" fill="#d43843" />
+        <circle cx="106" cy="64" r="4.5" fill="#f0c66b" />
+        <circle cx="62" cy="118" r="6" fill="#f0c66b" />
+        <circle cx="112" cy="112" r="5.5" fill="#d43843" />
+        <circle cx="90" cy="126" r="5" fill="#d8e9f3" />
+        <circle cx="48" cy="172" r="6.5" fill="#d43843" />
+        <circle cx="86" cy="166" r="6" fill="#f0c66b" />
+        <circle cx="128" cy="172" r="6.5" fill="#d43843" />
+        <circle cx="112" cy="150" r="5" fill="#d8e9f3" />
+        <circle cx="66" cy="192" r="5.5" fill="#f0c66b" />
+        <circle cx="138" cy="194" r="5" fill="#d8e9f3" />
+
+        <circle cx="68" cy="79" r="3.4" fill="#ffe89c" class="tree-light l1" />
+        <circle cx="112" cy="80" r="3.4" fill="#ff7379" class="tree-light l2" />
+        <circle cx="90" cy="88" r="3.2" fill="#ffe89c" class="tree-light l3" />
+        <circle cx="52" cy="132" r="3.6" fill="#7be8b3" class="tree-light l2" />
+        <circle cx="92" cy="142" r="3.6" fill="#ffe89c" class="tree-light l1" />
+        <circle cx="128" cy="134" r="3.6" fill="#ff7379" class="tree-light l3" />
+        <circle cx="34" cy="186" r="3.8" fill="#ffe89c" class="tree-light l3" />
+        <circle cx="72" cy="196" r="3.6" fill="#ff7379" class="tree-light l1" />
+        <circle cx="108" cy="195" r="3.8" fill="#7be8b3" class="tree-light l2" />
+        <circle cx="146" cy="187" r="3.6" fill="#ffe89c" class="tree-light l1" />
+      </g>
+
+      <!-- Vintage glowing lantern -->
+      <g transform="translate(292, 184)">
+        <circle cx="18" cy="36" r="46" fill="url(#lantern-glow-l)" class="twinkle-slow" />
+        <path d="M10,20 Q18,8 26,20" stroke="#2c3539" stroke-width="2.5" fill="none" />
+        <rect x="6" y="20" width="24" height="5" rx="2" fill="#2c3539" />
+        <rect x="8" y="25" width="20" height="32" rx="2" fill="#ffd97d" />
+        <rect x="12" y="30" width="12" height="22" rx="4" fill="#fff5cc" opacity="0.9" />
+        <line x1="8" y1="25" x2="8" y2="57" stroke="#2c3539" stroke-width="2.5" />
+        <line x1="28" y1="25" x2="28" y2="57" stroke="#2c3539" stroke-width="2.5" />
+        <line x1="18" y1="25" x2="18" y2="57" stroke="#2c3539" stroke-width="1.5" />
+        <rect x="4" y="56" width="28" height="6" rx="2" fill="#2c3539" />
+      </g>
+
+      <!-- Stacked Gift Boxes -->
+      <g transform="translate(46, 206)">
+        <rect x="0" y="16" width="46" height="42" rx="3" fill="#b8232f" />
+        <rect x="-2" y="11" width="50" height="9" rx="2" fill="#d43843" />
+        <rect x="19" y="11" width="8" height="47" fill="#f0c66b" />
+        <rect x="0" y="32" width="46" height="7" fill="#f0c66b" />
+        <path d="M23,11 C13,-1 5,5 15,11 Z" fill="#f0c66b" />
+        <path d="M23,11 C33,-1 41,5 31,11 Z" fill="#f0c66b" />
+
+        <rect x="42" y="28" width="54" height="32" rx="3" fill="#d49e38" />
+        <rect x="40" y="23" width="58" height="8" rx="2" fill="#f0c66b" />
+        <rect x="65" y="23" width="8" height="37" fill="#b8232f" />
+        <path d="M69,23 C59,11 51,17 61,23 Z" fill="#b8232f" />
+        <path d="M69,23 C79,11 87,17 77,23 Z" fill="#b8232f" />
+
+        <rect x="150" y="22" width="44" height="36" rx="3" fill="#1e5c44" />
+        <rect x="148" y="17" width="48" height="8" rx="2" fill="#2c785a" />
+        <rect x="168" y="17" width="8" height="41" fill="#d43843" />
+        <path d="M172,17 C163,6 155,12 165,17 Z" fill="#d43843" />
+        <path d="M172,17 C181,6 189,12 179,17 Z" fill="#d43843" />
+
+        <rect x="108" y="32" width="38" height="28" rx="3" fill="#efe3ce" />
+        <rect x="106" y="28" width="42" height="7" rx="2" fill="#faf3e6" />
+        <rect x="123" y="28" width="7" height="32" fill="#b8232f" />
+        <path d="M126.5,28 C119,19 113,24 121,28 Z" fill="#b8232f" />
+        <path d="M126.5,28 C134,19 140,24 132,28 Z" fill="#b8232f" />
+      </g>
+    </svg>
+
+    <!-- RIGHT FOREGROUND CLUSTER: Lantern + Candy Cane + Snowman + Decorated Tree + Gifts -->
+    <svg class="scene-cluster cluster-right" viewBox="0 0 380 280" fill="none">
+      <defs>
+        <radialGradient id="lantern-glow-r" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe49d" stop-opacity="0.85" />
+          <stop offset="45%" stop-color="#f5b942" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#f5b942" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="star-glow-r" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#f0c050" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Small glowing lantern -->
+      <g transform="translate(8, 192) scale(0.86)">
+        <circle cx="18" cy="36" r="42" fill="url(#lantern-glow-r)" class="twinkle-slow" />
+        <path d="M10,20 Q18,8 26,20" stroke="#2c3539" stroke-width="2.5" fill="none" />
+        <rect x="6" y="20" width="24" height="5" rx="2" fill="#2c3539" />
+        <rect x="8" y="25" width="20" height="32" rx="2" fill="#ffd97d" />
+        <rect x="12" y="30" width="12" height="22" rx="4" fill="#fff5cc" opacity="0.9" />
+        <line x1="8" y1="25" x2="8" y2="57" stroke="#2c3539" stroke-width="2.5" />
+        <line x1="28" y1="25" x2="28" y2="57" stroke="#2c3539" stroke-width="2.5" />
+        <rect x="4" y="56" width="28" height="6" rx="2" fill="#2c3539" />
+      </g>
+
+      <!-- Candy cane -->
+      <g transform="translate(48, 200) rotate(12)">
+        <path d="M10,58 L10,16 A10,10 0 0,1 30,16" stroke="#f7f4ef" stroke-width="8" stroke-linecap="round" fill="none" />
+        <path d="M10,58 L10,16 A10,10 0 0,1 30,16" stroke="#c62834" stroke-width="8" stroke-dasharray="6 8" stroke-linecap="round" fill="none" />
+      </g>
+
+      <!-- Right Decorated Christmas Tree -->
+      <g transform="translate(200, 32) scale(0.92)">
+        <ellipse cx="90" cy="240" rx="84" ry="13" fill="#90aec2" opacity="0.5" />
+        <rect x="77" y="206" width="26" height="36" rx="4" fill="#5e3a24" />
+        <circle cx="90" cy="18" r="22" fill="url(#star-glow-r)" class="twinkle-slow" />
+        <path d="M90,2 L94.5,12.5 L106,13.5 L97,21 L99.8,32.2 L90,26 L80.2,32.2 L83,21 L74,13.5 L85.5,12.5 Z" fill="#f2c45a" stroke="#fff2be" stroke-width="1" />
+
+        <path d="M90,28 C72,62 56,78 46,92 C66,86 78,84 90,82 C102,84 114,86 134,92 C124,78 108,62 90,28 Z" fill="#235c45" />
+        <path d="M51,88 C62,84 68,83 75,85 C67,89 58,92 48,93 Z" fill="#eef5f9" />
+        <path d="M129,88 C118,84 112,83 105,85 C113,89 122,92 132,93 Z" fill="#dce9f1" />
+
+        <path d="M90,64 C64,104 42,126 26,144 C52,136 71,132 90,130 C109,132 128,136 154,144 C138,126 116,104 90,64 Z" fill="#1d513c" />
+        <path d="M31,139 C44,135 55,134 65,136 C54,141 42,144 28,145 Z" fill="#eef5f9" />
+        <path d="M149,139 C136,135 125,134 115,136 C126,141 138,144 152,145 Z" fill="#dce9f1" />
+
+        <path d="M90,108 C54,154 24,182 4,206 C38,196 64,191 90,189 C116,191 142,196 176,206 C156,182 126,154 90,108 Z" fill="#174533" />
+        <path d="M10,201 C28,196 42,195 56,198 C40,204 24,207 6,208 Z" fill="#eef5f9" />
+        <path d="M170,201 C152,196 138,195 124,198 C140,204 156,207 174,208 Z" fill="#dce9f1" />
+
+        <path d="M62,74 Q90,94 120,76" stroke="#e9bd5c" stroke-width="2.5" fill="none" opacity="0.92" />
+        <path d="M44,126 Q90,152 138,128" stroke="#e9bd5c" stroke-width="2.8" fill="none" opacity="0.92" />
+        <path d="M24,180 Q90,210 156,182" stroke="#e9bd5c" stroke-width="3" fill="none" opacity="0.92" />
+
+        <circle cx="80" cy="68" r="5" fill="#d43843" />
+        <circle cx="108" cy="116" r="5.5" fill="#f0c66b" />
+        <circle cx="60" cy="122" r="5" fill="#d8e9f3" />
+        <circle cx="52" cy="172" r="6" fill="#f0c66b" />
+        <circle cx="94" cy="170" r="6.5" fill="#d43843" />
+        <circle cx="132" cy="174" r="5.5" fill="#d8e9f3" />
+
+        <circle cx="66" cy="80" r="3.6" fill="#ff7379" class="tree-light l1" />
+        <circle cx="114" cy="80" r="3.6" fill="#ffe89c" class="tree-light l2" />
+        <circle cx="48" cy="134" r="3.6" fill="#ffe89c" class="tree-light l3" />
+        <circle cx="92" cy="144" r="3.6" fill="#7be8b3" class="tree-light l1" />
+        <circle cx="134" cy="132" r="3.6" fill="#ff7379" class="tree-light l2" />
+        <circle cx="36" cy="188" r="3.8" fill="#7be8b3" class="tree-light l2" />
+        <circle cx="76" cy="196" r="3.8" fill="#ffe89c" class="tree-light l3" />
+        <circle cx="122" cy="194" r="3.6" fill="#ff7379" class="tree-light l1" />
+      </g>
+
+      <!-- Adorable Snowman -->
+      <g transform="translate(86, 114)">
+        <ellipse cx="64" cy="146" rx="52" ry="11" fill="#8caac0" opacity="0.52" />
+        <path d="M26,76 L-12,52 M-2,58 L-10,42 M-4,57 L-18,60" stroke="#64412c" stroke-width="4" stroke-linecap="round" />
+        <path d="M102,76 L140,48 M128,57 L134,40 M131,55 L146,56" stroke="#64412c" stroke-width="4" stroke-linecap="round" />
+
+        <circle cx="64" cy="112" r="38" fill="#f3f8fb" stroke="#cfe0eb" stroke-width="2" />
+        <path d="M36,128 A38,38 0 0,0 98,118 A34,34 0 0,1 36,128 Z" fill="#c7dae7" opacity="0.7" />
+        <circle cx="64" cy="69" r="28" fill="#f6fafc" stroke="#d2e2ed" stroke-width="2" />
+        <path d="M44,82 A28,28 0 0,0 89,74 A25,25 0 0,1 44,82 Z" fill="#cbdde9" opacity="0.65" />
+
+        <circle cx="64" cy="65" r="3.2" fill="#232c33" />
+        <circle cx="64" cy="79" r="3.2" fill="#232c33" />
+        <circle cx="64" cy="98" r="3.4" fill="#232c33" />
+
+        <path d="M40,48 Q64,60 88,48 Q90,56 84,59 Q64,68 44,59 Q38,56 40,48 Z" fill="#c62834" />
+        <path d="M74,56 L86,86 L72,88 L64,58 Z" fill="#b8232f" />
+        <line x1="74" y1="84" x2="86" y2="83" stroke="#f0c66b" stroke-width="2.5" />
+        <line x1="72" y1="78" x2="84" y2="77" stroke="#f0c66b" stroke-width="2" />
+        <line x1="49" y1="56" x2="77" y2="56" stroke="#f0c66b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8" />
+
+        <circle cx="64" cy="34" r="21" fill="#f8fbfd" stroke="#d4e4ee" stroke-width="1.8" />
+        <ellipse cx="52" cy="37" rx="4.2" ry="2.6" fill="#eb8b8f" opacity="0.55" />
+        <ellipse cx="76" cy="37" rx="4.2" ry="2.6" fill="#eb8b8f" opacity="0.55" />
+        <circle cx="56" cy="29" r="2.6" fill="#202a30" />
+        <circle cx="72" cy="29" r="2.6" fill="#202a30" />
+        <circle cx="55.2" cy="28" r="0.9" fill="#eef5f9" />
+        <circle cx="71.2" cy="28" r="0.9" fill="#eef5f9" />
+        <path d="M64,33 L46,38 L64,40 Z" fill="#e67e22" />
+        <path d="M64,33 L46,38 L64,36 Z" fill="#f39c42" />
+        <circle cx="56" cy="43" r="1.4" fill="#202a30" />
+        <circle cx="60" cy="45.5" r="1.4" fill="#202a30" />
+        <circle cx="65" cy="46" r="1.4" fill="#202a30" />
+        <circle cx="70" cy="44.8" r="1.4" fill="#202a30" />
+        <circle cx="74" cy="42.5" r="1.4" fill="#202a30" />
+
+        <g transform="rotate(-6 64 14)">
+          <rect x="44" y="13" width="40" height="6" rx="3" fill="#202a30" />
+          <rect x="50" y="-12" width="28" height="27" rx="3" fill="#26323a" />
+          <rect x="50" y="7" width="28" height="6" fill="#c62834" />
+          <path d="M68,9 C64,3 60,6 64,10 Z" fill="#2e7d52" />
+          <path d="M72,9 C76,3 80,6 76,10 Z" fill="#2e7d52" />
+          <circle cx="70" cy="9" r="2.6" fill="#e74c3c" />
+        </g>
+      </g>
+
+      <!-- Gift boxes right cluster -->
+      <g transform="translate(194, 208)">
+        <rect x="0" y="18" width="46" height="38" rx="3" fill="#1e5c44" />
+        <rect x="-2" y="13" width="50" height="9" rx="2" fill="#2a795a" />
+        <rect x="19" y="13" width="8" height="43" fill="#f0c66b" />
+        <path d="M23,13 C13,1 5,7 15,13 Z" fill="#f0c66b" />
+        <path d="M23,13 C33,1 41,7 31,13 Z" fill="#f0c66b" />
+
+        <rect x="122" y="12" width="46" height="44" rx="3" fill="#b8232f" />
+        <rect x="120" y="7" width="50" height="9" rx="2" fill="#d43843" />
+        <rect x="141" y="7" width="8" height="49" fill="#faf3e6" />
+        <rect x="122" y="29" width="46" height="7" fill="#faf3e6" />
+        <path d="M145,7 C135,-5 127,1 137,7 Z" fill="#faf3e6" />
+        <path d="M145,7 C155,-5 163,1 153,7 Z" fill="#faf3e6" />
+
+        <rect x="82" y="28" width="42" height="28" rx="3" fill="#d49e38" />
+        <rect x="80" y="24" width="46" height="7" rx="2" fill="#f0c66b" />
+        <rect x="100" y="24" width="7" height="32" fill="#b8232f" />
+        <path d="M103.5,24 C96,14 88,19 97,24 Z" fill="#b8232f" />
+        <path d="M103.5,24 C111,14 119,19 110,24 Z" fill="#b8232f" />
+      </g>
+    </svg>
+
+    <!-- Center mini gift accents tucked along snow drift -->
+    <svg class="scene-center-gift" viewBox="0 0 90 54" fill="none">
+      <rect x="10" y="20" width="34" height="26" rx="3" fill="#b8232f" />
+      <rect x="8" y="15" width="38" height="7" rx="2" fill="#d43843" />
+      <rect x="24" y="15" width="6" height="31" fill="#f0c66b" />
+      <path d="M27,15 C19,6 13,11 21,15 Z" fill="#f0c66b" />
+      <path d="M27,15 C35,6 41,11 33,15 Z" fill="#f0c66b" />
+
+      <rect x="46" y="26" width="30" height="20" rx="3" fill="#1e5c44" />
+      <rect x="44" y="22" width="34" height="6" rx="2" fill="#2c785a" />
+      <rect x="58" y="22" width="6" height="24" fill="#f0c66b" />
+      <path d="M61,22 C54,14 49,18 56,22 Z" fill="#f0c66b" />
+      <path d="M61,22 C68,14 73,18 66,22 Z" fill="#f0c66b" />
+    </svg>
+
+    <!-- Foreground lush thick snowbank (tuyết rơi đầy) -->
+    <svg class="scene-snow-front" viewBox="0 0 1440 84" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="snow-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6fafc" />
+          <stop offset="100%" stop-color="#d2e2ed" />
+        </linearGradient>
+      </defs>
+      <path d="M0,26 Q180,4 360,30 T760,24 T1160,34 T1440,18 L1440,84 L0,84 Z" fill="url(#snow-front)" />
+      <circle cx="185" cy="42" r="2.2" fill="#fffef5" class="snow-glint g1" />
+      <circle cx="430" cy="38" r="2.4" fill="#fffef5" class="snow-glint g2" />
+      <circle cx="710" cy="52" r="2" fill="#fffef5" class="snow-glint g3" />
+      <circle cx="885" cy="40" r="2.4" fill="#fffef5" class="snow-glint g1" />
+      <circle cx="1090" cy="48" r="2.2" fill="#fffef5" class="snow-glint g2" />
+      <circle cx="1295" cy="44" r="2.4" fill="#fffef5" class="snow-glint g3" />
+    </svg>
+  </div>
+
+  <!-- Foreground centered card stage -->
   <main class="stage">
-    <!-- State 1: Small prompt card with centered access button -->
+    <!-- State 1: Small festive sealed card asking Xuân Mai to click the small access button -->
     <section
       id="gate-card"
       class="gate-card"
       aria-labelledby="gate-title"
     >
-      <div class="gate-badge" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
-          <path
-            d="M24 6C24 6 19 15 13 20C17 20 20 19.5 24 18C28 19.5 31 20 35 20C29 15 24 6 24 6Z"
-            fill="#606C38"
-          />
-          <path
-            d="M24 15C24 15 17 25 10 31C15 31 19.5 30 24 28C28.5 30 33 31 38 31C31 25 24 15 24 15Z"
-            fill="#8B9D83"
-          />
-          <circle cx="24" cy="6" r="2.5" fill="#C08E3A" />
-          <circle cx="19" cy="24" r="2" fill="#C66B3D" />
-          <circle cx="29" cy="26" r="2" fill="#C66B3D" />
-          <rect x="22" y="29" width="4" height="8" rx="2" fill="#B08B6E" />
+      <div class="gate-border">
+        <!-- Corner holly sprigs -->
+        <svg class="corner-holly top-left" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M10,24 C8,10 18,4 28,14 C22,22 14,24 10,24 Z" fill="#1f5e43" />
+          <path d="M24,10 C38,8 44,18 34,28 C26,22 24,14 24,10 Z" fill="#2a7554" />
+          <circle cx="24" cy="22" r="4" fill="#c62834" />
+          <circle cx="18" cy="26" r="3.4" fill="#d93a45" />
+          <circle cx="27" cy="28" r="3.4" fill="#a81d28" />
         </svg>
+        <svg class="corner-holly top-right" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M10,24 C8,10 18,4 28,14 C22,22 14,24 10,24 Z" fill="#1f5e43" />
+          <path d="M24,10 C38,8 44,18 34,28 C26,22 24,14 24,10 Z" fill="#2a7554" />
+          <circle cx="24" cy="22" r="4" fill="#c62834" />
+          <circle cx="18" cy="26" r="3.4" fill="#d93a45" />
+          <circle cx="27" cy="28" r="3.4" fill="#a81d28" />
+        </svg>
+
+        <!-- Crimson wax seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M20 4V36M4 20H36M8.7 8.7L31.3 31.3M31.3 8.7L8.7 31.3" stroke="#f7df9d" stroke-width="2" stroke-linecap="round" />
+            <path d="M20 8L16 12M20 8L24 12M20 32L16 28M20 32L24 28M8 20L12 16M8 20L12 24M32 20L28 16M32 20L28 24" stroke="#f7df9d" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="20" cy="20" r="3.2" fill="#f7df9d" />
+          </svg>
+        </div>
+
+        <p class="gate-kicker">Giáng Sinh 2026</p>
+        <h1 id="gate-title" class="gate-title">Gửi Xuân Mai</h1>
+        <p class="gate-desc">
+          Có một tấm thiệp Giáng Sinh nhỏ đang chờ bạn mở ra.
+        </p>
+
+        <button id="open-card-btn" class="access-btn" type="button">
+          <span class="btn-label">Mở thiệp</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <p id="gate-music-hint" class="gate-music-hint">
+          Nhạc sẽ tự phát khi thiệp mở ra
+        </p>
       </div>
-
-      <p class="gate-recipient">Gửi Xuân Mai</p>
-      <h1 id="gate-title" class="gate-title">
-        Có một tấm thiệp Giáng Sinh nhỏ dành riêng cho bạn.
-      </h1>
-      <p class="gate-hint">Nhấn nút bên dưới để mở thiệp</p>
-
-      <button
-        id="open-card-btn"
-        class="access-btn"
-        type="button"
-      >
-        <span>Mở thiệp</span>
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-          <path
-            d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
     </section>
 
-    <!-- State 2: Vertical rectangular Christmas card -->
+    <!-- State 2: Vertical Rectangular Christmas Card (portrait orientation) -->
     <article
       id="christmas-card"
       class="christmas-card is-hidden"
       aria-labelledby="card-heading"
       aria-hidden="true"
     >
-      <div class="card-inner-frame">
-        <header class="card-header">
-          <span class="card-season">Giáng Sinh An Lành</span>
-          <span class="card-date">25 · 12</span>
-        </header>
-
-        <div class="card-illustration" aria-hidden="true">
-          <svg viewBox="0 0 220 150" class="botanical-svg" fill="none">
-            <!-- Soft oat halo -->
-            <circle cx="110" cy="72" r="56" fill="#D4B895" fill-opacity="0.45" />
-            <!-- Star -->
-            <path
-              d="M110 14L112.8 22.2L121.4 22.2L114.5 27.2L117.1 35.4L110 30.4L102.9 35.4L105.5 27.2L98.6 22.2L107.2 22.2L110 14Z"
-              fill="#C08E3A"
-            />
-            <!-- Layered botanical pine -->
-            <path
-              d="M110 34C110 34 94 56 80 68C90 68 100 66 110 62C120 66 130 68 140 68C126 56 110 34 110 34Z"
-              fill="#8B9D83"
-            />
-            <path
-              d="M110 52C110 52 88 78 70 92C83 92 96 89 110 84C124 89 137 92 150 92C132 78 110 52 110 52Z"
-              fill="#606C38"
-            />
-            <path
-              d="M110 72C110 72 82 102 60 118C77 118 93 114 110 108C127 114 143 118 160 118C138 102 110 72 110 72Z"
-              fill="#485428"
-            />
-            <!-- Trunk -->
-            <rect x="104" y="109" width="12" height="22" rx="6" fill="#B08B6E" />
-            <!-- Terracotta & ochre berries -->
-            <circle cx="96" cy="76" r="4" fill="#C66B3D" />
-            <circle cx="122" cy="64" r="3.5" fill="#C08E3A" />
-            <circle cx="127" cy="96" r="4.5" fill="#C66B3D" />
-            <circle cx="88" cy="103" r="3.5" fill="#C08E3A" />
-            <circle cx="110" cy="89" r="3.5" fill="#E8DCC7" />
+      <div class="card-foil-outer">
+        <div class="card-foil-inner">
+          <!-- Ornate holly & berry corners -->
+          <svg class="card-corner c-tl" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8,30 C6,12 18,4 32,16 C24,25 14,28 8,30 Z" fill="#1e5c42" />
+            <path d="M26,8 C44,6 52,18 40,32 C31,24 28,14 26,8 Z" fill="#2b7556" />
+            <path d="M12,12 L46,12" stroke="#d4a23d" stroke-width="1.2" opacity="0.6" />
+            <circle cx="26" cy="24" r="4.5" fill="#c62834" />
+            <circle cx="19" cy="29" r="3.6" fill="#d93a45" />
+            <circle cx="29" cy="31" r="3.6" fill="#9c1b25" />
+            <circle cx="24.5" cy="22.5" r="1.2" fill="#ffe1e3" />
           </svg>
-        </div>
+          <svg class="card-corner c-tr" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8,30 C6,12 18,4 32,16 C24,25 14,28 8,30 Z" fill="#1e5c42" />
+            <path d="M26,8 C44,6 52,18 40,32 C31,24 28,14 26,8 Z" fill="#2b7556" />
+            <circle cx="26" cy="24" r="4.5" fill="#c62834" />
+            <circle cx="19" cy="29" r="3.6" fill="#d93a45" />
+            <circle cx="29" cy="31" r="3.6" fill="#9c1b25" />
+            <circle cx="24.5" cy="22.5" r="1.2" fill="#ffe1e3" />
+          </svg>
 
-        <div class="card-body">
-          <h2 id="card-heading" class="card-greeting">Gửi Xuân Mai,</h2>
-          <p class="card-message">
-            Chúc Xuân Mai một mùa Giáng Sinh thật ấm áp, bình an và tràn ngập
-            niềm vui bên những người thân yêu.
-          </p>
-          <p class="card-message">
-            Mong những ngày cuối năm sẽ thật nhẹ nhàng, dịu êm và mang đến nhiều
-            điều tốt đẹp cho bạn.
-          </p>
-        </div>
+          <!-- Card Header -->
+          <header class="card-header">
+            <span class="card-subtitle">Merry Christmas</span>
+            <span class="card-date">25 · 12 · 2026</span>
+          </header>
 
-        <footer class="card-footer">
-          <p class="card-signoff">Thân mến.</p>
-          <button
-            id="close-card-btn"
-            class="close-btn"
-            type="button"
-            aria-label="Đóng thiệp"
-          >
-            Đóng thiệp
-          </button>
-        </footer>
+          <!-- Festive Wreath & Bells Illustration -->
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 220 156" class="wreath-svg">
+              <!-- Soft golden aura behind wreath -->
+              <circle cx="110" cy="78" r="62" fill="#f3d997" opacity="0.28" />
+              <!-- Wreath base foliage ring -->
+              <circle cx="110" cy="78" r="46" stroke="#1b543b" stroke-width="18" fill="none" />
+              <circle cx="110" cy="78" r="46" stroke="#286e50" stroke-width="11" stroke-dasharray="14 9" fill="none" />
+              <circle cx="110" cy="78" r="46" stroke="#3c8a66" stroke-width="5" stroke-dasharray="6 14" stroke-dashoffset="4" fill="none" />
+              <!-- Gold dotted inner accent -->
+              <circle cx="110" cy="78" r="34" stroke="#d4a23d" stroke-width="1.2" stroke-dasharray="3 6" fill="none" opacity="0.7" />
+
+              <!-- Red berries around wreath -->
+              <circle cx="72" cy="54" r="4.2" fill="#c62834" />
+              <circle cx="67" cy="60" r="3.4" fill="#e0434e" />
+              <circle cx="148" cy="56" r="4.2" fill="#c62834" />
+              <circle cx="153" cy="63" r="3.4" fill="#e0434e" />
+              <circle cx="69" cy="100" r="4" fill="#c62834" />
+              <circle cx="151" cy="100" r="4" fill="#c62834" />
+              <circle cx="94" cy="122" r="3.6" fill="#e0434e" />
+              <circle cx="126" cy="122" r="3.6" fill="#e0434e" />
+
+              <!-- Gold baubles on wreath -->
+              <circle cx="62" cy="80" r="4.8" fill="#e9bc56" />
+              <circle cx="158" cy="80" r="4.8" fill="#e9bc56" />
+              <circle cx="110" cy="124" r="5" fill="#e9bc56" />
+
+              <!-- Golden bells at center -->
+              <g transform="translate(110, 82)">
+                <g transform="rotate(-14)">
+                  <path d="M-12,-6 C-12,-18 4,-18 4,-6 L8,10 L-16,10 Z" fill="#e4b34a" stroke="#fff0be" stroke-width="0.9" />
+                  <circle cx="-4" cy="12" r="3.2" fill="#b88422" />
+                </g>
+                <g transform="rotate(14)">
+                  <path d="M-4,-6 C-4,-18 12,-18 12,-6 L16,10 L-8,10 Z" fill="#f0c766" stroke="#fff4d1" stroke-width="0.9" />
+                  <circle cx="4" cy="12" r="3.2" fill="#b88422" />
+                </g>
+              </g>
+
+              <!-- Top crimson velvet bow -->
+              <g transform="translate(110, 34)">
+                <path d="M0,0 C-18,-20 -36,-2 -20,10 C-12,15 -4,6 0,0 Z" fill="#c62834" />
+                <path d="M0,0 C18,-20 36,-2 20,10 C12,15 4,6 0,0 Z" fill="#c62834" />
+                <path d="M-4,3 L-18,28 L-9,23 L-4,29 L0,8 Z" fill="#a51d28" />
+                <path d="M4,3 L18,28 L9,23 L4,29 L0,8 Z" fill="#b8232f" />
+                <circle cx="0" cy="1" r="6" fill="#df3d49" />
+                <circle cx="-1.5" cy="-0.5" r="2" fill="#f79ba2" opacity="0.6" />
+              </g>
+
+              <!-- Sparkle stars -->
+              <path d="M36,36 L38.5,42.5 L45,45 L38.5,47.5 L36,54 L33.5,47.5 L27,45 L33.5,42.5 Z" fill="#e6b954" class="card-sparkle" />
+              <path d="M184,38 L186,43 L191,45 L186,47 L184,52 L182,47 L177,45 L182,43 Z" fill="#e6b954" class="card-sparkle s-delay" />
+              <circle cx="176" cy="118" r="2.2" fill="#d9a841" />
+              <circle cx="44" cy="114" r="2.2" fill="#d9a841" />
+            </svg>
+          </div>
+
+          <!-- Card Greeting Body -->
+          <div class="card-body">
+            <h2 id="card-heading" class="card-heading">Giáng Sinh An Lành</h2>
+            <p class="card-to">Gửi Xuân Mai,</p>
+            <p class="card-message">
+              Chúc Xuân Mai một mùa Giáng Sinh thật ấm áp, rực rỡ và tràn đầy niềm vui bên những người thân yêu.
+            </p>
+            <p class="card-message">
+              Mong rằng ánh đèn đêm nay sẽ mang đến cho bạn thật nhiều bình yên, những nụ cười dịu dàng và điều tốt đẹp nhất cho năm mới sắp tới.
+            </p>
+          </div>
+
+          <!-- Card Footer -->
+          <footer class="card-footer">
+            <span class="card-signoff">Thân mến.</span>
+            <button id="close-card-btn" class="close-btn" type="button">
+              Đóng thiệp
+            </button>
+          </footer>
+        </div>
       </div>
     </article>
   </main>
+
+  <!-- Hidden-safe YouTube IFrame player container for "All I Want for Christmas Is You" -->
+  <div class="yt-holder" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
 
   <script src="script.js"></script>
 </body>
