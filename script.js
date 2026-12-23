@@ -398,7 +398,7 @@
     });
     closingAnimation.onfinish = finishClosingCard;
   }
-  const cardPassword = "xuân mi";
+  const cardPassword = "Mai";
   let wrongAttempts = 0;
 
   openButton.addEventListener("click", () => passwordDialog.showModal());
@@ -416,7 +416,7 @@
       return;
     }
 
-    if (entered === cardPassword) {
+    if (entered === cardPassword.toLowerCase()) {
       wrongAttempts = 0;
       passwordFeedback.textContent = "";
       passwordDialog.close();
