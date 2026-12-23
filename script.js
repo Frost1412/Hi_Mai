@@ -19,13 +19,10 @@
   const musicButton = $("#music-toggle-btn");
   const musicLabel = $("#music-toggle-label");
   const fallbackLink = $("#music-fallback-link");
-  const mobileMusic = $("#mobile-music");
   const motionPreference = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
   const stackedCard = window.matchMedia("(max-width: 720px)");
-  const useMobileMusic =
-    stackedCard.matches || window.matchMedia("(pointer: coarse)").matches;
 
   const garland = $("#garland");
   const bulbCount = 21;
@@ -48,6 +45,7 @@
   let ytReady = false;
   let ytFailed = false;
   let tryFromGesture = false;
+  let pendingGesture = false;
   let showMusicFallback = false;
   const videoId = "yXQViqx6GMY";
   const chorusStart = 24;
@@ -58,11 +56,7 @@
       "aria-label",
       musicPlaying ? "Tắt nhạc Giáng Sinh" : "Bật nhạc Giáng Sinh",
     );
-    musicLabel.textContent = musicPlaying
-      ? "Đang phát nhạc"
-      : useMobileMusic && musicEnabled
-        ? "Chạm để bật nhạc"
-        : "Bật nhạc";
+    musicLabel.textContent = musicPlaying ? "Đang phát nhạc" : "Bật nhạc";
     musicButton.classList.toggle("is-playing", musicPlaying);
     fallbackLink.hidden = !(musicEnabled && showMusicFallback);
   }
@@ -77,18 +71,10 @@
   function playMusic(fromGesture = false) {
     if (!musicEnabled || musicPlaying) return;
 
-    if (useMobileMusic) {
-      if ((!mobileMusic.paused && !fromGesture) || mobileMusic.error) return;
-      mobileMusic.play().catch((error) => {
-        if (fromGesture && error.name !== "AbortError" && mobileMusic.paused) {
-          showMusicFallback = true;
-          updateMusicUI();
-        }
-      });
+    if (!ytReady || ytFailed) {
+      pendingGesture = pendingGesture || fromGesture;
       return;
     }
-
-    if (!ytReady || ytFailed) return;
     tryFromGesture = fromGesture;
     try {
       ytPlayer.unMute();
@@ -119,7 +105,9 @@
         events: {
           onReady: () => {
             ytReady = true;
-            playMusic();
+            const fromGesture = pendingGesture;
+            pendingGesture = false;
+            playMusic(fromGesture);
           },
           onAutoplayBlocked: () => {
             if (musicPlaying) return;
@@ -180,68 +168,12 @@
     }
   }
 
-  function loadMobileMusic() {
-    mobileMusic.addEventListener("playing", () => {
-      if (mobileMusic.paused || !musicEnabled) return;
-      musicPlaying = true;
-      showMusicFallback = false;
-      updateMusicUI();
-    });
-    mobileMusic.addEventListener("pause", () => {
-      musicPlaying = false;
-      updateMusicUI();
-    });
-    mobileMusic.addEventListener("error", () => {
-      musicPlaying = false;
-      showMusicFallback = true;
-      updateMusicUI();
-    });
-
-    let touchStart;
-    const touchOptions = { capture: true, passive: true };
-    document.addEventListener(
-      "touchstart",
-      (event) => {
-        touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
-      },
-      touchOptions,
-    );
-    document.addEventListener(
-      "touchend",
-      (event) => {
-        const touchEnd = event.changedTouches[0];
-        const isTap =
-          touchStart &&
-          event.touches.length === 0 &&
-          touchStart.identifier === touchEnd.identifier &&
-          Math.hypot(
-            touchEnd.clientX - touchStart.clientX,
-            touchEnd.clientY - touchStart.clientY,
-          ) < 14;
-        touchStart = undefined;
-        if (isTap) playOnInteraction(event);
-      },
-      touchOptions,
-    );
-    document.addEventListener(
-      "touchcancel",
-      () => {
-        touchStart = undefined;
-      },
-      touchOptions,
-    );
-
-    mobileMusic.src = "assets/mobile-christmas.mp3";
-    playMusic();
-  }
-
   musicButton.addEventListener("click", () => {
-    if (musicPlaying || (useMobileMusic && !mobileMusic.paused)) {
+    if (musicPlaying) {
       musicEnabled = false;
       musicPlaying = false;
       try {
-        if (useMobileMusic) mobileMusic.pause();
-        else ytPlayer.pauseVideo();
+        ytPlayer.pauseVideo();
       } catch {
         showPlayerError();
       }
@@ -253,8 +185,7 @@
   });
   document.addEventListener("click", playOnInteraction, { capture: true });
   updateMusicUI();
-  if (useMobileMusic) loadMobileMusic();
-  else loadYoutubeApi();
+  loadYoutubeApi();
 
   const coverFace = gateCard.cloneNode(true);
   coverFace.removeAttribute("id");
