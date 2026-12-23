@@ -949,3 +949,380 @@ noscript {
     scroll-behavior: auto !important;
   }
 }
+
+/* Card-led composition and true opening sequence */
+@media (min-width: 721px) {
+  .hero-shell {
+    display: grid;
+    grid-template-columns: minmax(205px, 0.72fr) minmax(430px, 520px) minmax(
+        180px,
+        0.58fr
+      );
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 72px);
+    padding-right: clamp(28px, 5vw, 84px);
+    padding-left: clamp(28px, 5vw, 84px);
+  }
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 330px;
+    text-align: left;
+  }
+  .eyebrow {
+    justify-content: flex-start;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+  }
+  .eyebrow span {
+    width: 20px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.5rem, 4.2vw, 4.35rem);
+  }
+  .hero-intro {
+    margin-left: 0;
+    font-size: 0.86rem;
+  }
+  .gate-card {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(470px, 100%);
+    height: clamp(520px, 68vh, 650px);
+    margin: 0 auto;
+  }
+  .scene-note {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+    max-width: 180px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .scene-note-line {
+    width: 46px;
+  }
+}
+
+.christmas-card {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  perspective: 1800px;
+}
+.christmas-card.is-visible {
+  transform: translate(-50%, -50%) scale(1);
+}
+.card-book {
+  position: relative;
+  width: min(455px, calc(100vw - 28px));
+  height: min(600px, calc(100svh - 48px));
+  transform-style: preserve-3d;
+  transition:
+    width 0.86s var(--ease),
+    height 0.86s var(--ease);
+}
+.christmas-card.is-opening .card-book,
+.christmas-card.is-open .card-book {
+  width: min(920px, calc(100vw - 48px));
+  height: min(640px, calc(100svh - 42px));
+}
+.book-cover,
+.card-inside {
+  position: absolute;
+  inset: 0;
+  border: 10px solid rgba(255, 246, 249, 0.96);
+  border-radius: 24px;
+  box-shadow:
+    0 34px 100px rgba(27, 4, 17, 0.56),
+    0 0 0 1px rgba(241, 161, 192, 0.86);
+}
+.book-cover {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 255, 255, 0.56),
+      transparent 28%
+    ),
+    linear-gradient(150deg, #fff4f8 0%, #f9dce8 44%, #e8a9c5 100%);
+  color: #632342;
+  text-align: center;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition:
+    transform 0.9s var(--ease),
+    box-shadow 0.9s var(--ease);
+}
+.christmas-card.is-opening .book-cover,
+.christmas-card.is-open .book-cover {
+  box-shadow: 0 22px 65px rgba(27, 4, 17, 0.35);
+  transform: rotateY(-166deg);
+}
+.cover-corner {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border: 2px solid rgba(189, 39, 88, 0.42);
+  opacity: 0.86;
+}
+.cover-corner::before,
+.cover-corner::after {
+  position: absolute;
+  color: rgba(189, 39, 88, 0.72);
+  content: "✦";
+  font-size: 1.2rem;
+}
+.cover-corner-left {
+  top: 20px;
+  left: 20px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 18px 0 0;
+}
+.cover-corner-left::before {
+  top: -14px;
+  left: 30px;
+}
+.cover-corner-left::after {
+  top: 30px;
+  left: -12px;
+}
+.cover-corner-right {
+  right: 20px;
+  bottom: 20px;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 18px;
+}
+.cover-corner-right::before {
+  right: 30px;
+  bottom: -14px;
+}
+.cover-corner-right::after {
+  right: -12px;
+  bottom: 30px;
+}
+.cover-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a42e61;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.cover-ribbon span {
+  width: 42px;
+  height: 1px;
+  background: rgba(164, 46, 97, 0.46);
+}
+.cover-seal {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 26px auto 20px;
+  border: 5px solid rgba(255, 226, 238, 0.82);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #f56c9f, #be326d 66%, #85224d);
+  color: #ffeef6;
+  box-shadow:
+    0 12px 26px rgba(139, 34, 79, 0.26),
+    0 0 0 8px rgba(189, 39, 88, 0.1);
+  font-size: 2rem;
+}
+.cover-kicker {
+  margin: 0;
+  color: #a42e61;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.book-cover h2 {
+  margin: 8px 0 13px;
+  color: #8f2858;
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.book-cover p:not(.cover-kicker) {
+  max-width: 280px;
+  margin: 0;
+  color: #765267;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.cover-snowflakes {
+  margin-top: 28px;
+  color: #c0497d;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+.card-inside {
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  overflow: auto;
+  background: linear-gradient(145deg, #fff5f9 0%, #fbddeb 52%, #f4c3d6 100%);
+  color: #4a2336;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.52s ease 0.25s,
+    transform 0.72s var(--ease) 0.18s;
+}
+.christmas-card.is-opening .card-inside,
+.christmas-card.is-open .card-inside {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+}
+.card-inside .card-top-ornament {
+  margin: 3px 20px 10px;
+  color: #b12d67;
+}
+.card-inside .card-top-ornament span {
+  background: rgba(177, 45, 103, 0.4);
+}
+.card-inner {
+  height: calc(100% - 33px);
+  min-height: 0;
+  border-color: rgba(177, 45, 103, 0.38);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 252, 0.72),
+    rgba(255, 226, 238, 0.48)
+  );
+}
+.card-inner::before,
+.card-inner::after {
+  color: rgba(177, 45, 103, 0.18);
+}
+.card-wreath {
+  border-color: #9f476c;
+  border-right-color: #d16e98;
+  border-bottom-color: #853555;
+  box-shadow:
+    inset 0 0 0 4px rgba(245, 163, 195, 0.42),
+    0 10px 24px rgba(116, 35, 75, 0.18);
+}
+.card-wreath::after {
+  color: rgba(177, 45, 103, 0.7);
+}
+.card-body h2 {
+  color: #a82761;
+}
+.card-to {
+  color: #7f3b61;
+}
+.card-body p:not(.card-to) {
+  color: #5b3e4d;
+}
+.card-footer {
+  border-color: rgba(177, 45, 103, 0.3);
+}
+.card-signoff {
+  color: #a82761;
+}
+.close-btn {
+  border-color: rgba(177, 45, 103, 0.45);
+  color: #82415f;
+}
+.close-btn:hover {
+  background: #b12d67;
+}
+
+@media (max-width: 720px) {
+  .hero-shell {
+    display: flex;
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    padding-top: 28px;
+  }
+  .hero-copy {
+    max-width: 360px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.2rem, 10.5vw, 3.35rem);
+  }
+  .hero-intro {
+    max-width: 310px;
+    margin-top: 11px;
+    font-size: 0.76rem;
+  }
+  .gate-card {
+    width: min(420px, calc(100vw - 24px));
+    height: min(560px, calc(100svh - 176px));
+    min-height: 440px;
+    margin-top: 16px;
+  }
+  .gate-inner {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+  .scene-note {
+    margin-top: auto;
+  }
+  .christmas-card {
+    max-width: calc(100vw - 14px);
+  }
+  .card-book {
+    width: min(410px, calc(100vw - 18px));
+    height: min(580px, calc(100svh - 26px));
+  }
+  .christmas-card.is-opening .card-book,
+  .christmas-card.is-open .card-book {
+    width: min(640px, calc(100vw - 14px));
+    height: min(620px, calc(100svh - 20px));
+  }
+  .book-cover,
+  .card-inside {
+    border-width: 7px;
+    border-radius: 18px;
+  }
+  .book-cover {
+    padding: 32px 22px;
+  }
+  .cover-seal {
+    width: 78px;
+    height: 78px;
+    margin-top: 20px;
+  }
+  .book-cover h2 {
+    font-size: 2.25rem;
+  }
+  .card-inside {
+    padding: 9px;
+  }
+  .card-inner {
+    height: calc(100% - 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-book,
+  .book-cover,
+  .card-inside {
+    transition: none;
+  }
+}

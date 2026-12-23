@@ -44,9 +44,11 @@
   let ytFailed = false;
   let musicPending = false;
   let ytLoading = false;
+  let musicPlaying = false;
   const videoId = "yXQViqx6GMY";
   const chorusStart = 24;
   function updateMusicUI(playing = false) {
+    musicPlaying = playing;
     musicButton.setAttribute("aria-pressed", String(musicEnabled));
     musicButton.setAttribute(
       "aria-label",
@@ -149,6 +151,21 @@
     }
     updateMusicUI(false);
   }
+  function resumeMusic() {
+    if (!musicEnabled) return;
+    if (!ytReady || !ytPlayer) {
+      musicPending = true;
+      return;
+    }
+    try {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(78);
+      ytPlayer.playVideo();
+    } catch {
+      ytFailed = true;
+      updateMusicUI(false);
+    }
+  }
   musicButton.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
     if (musicEnabled) startMusic();
@@ -160,7 +177,7 @@
 
   function openCard() {
     cardOpen = true;
-    if (musicEnabled) startMusic();
+    if (musicEnabled && !musicPlaying) resumeMusic();
     gateCard.classList.add("is-leaving");
     window.setTimeout(
       () => {
@@ -168,10 +185,21 @@
         cardBackdrop.classList.remove("is-hidden");
         cardBackdrop.setAttribute("aria-hidden", "false");
         card.classList.remove("is-hidden");
+        card.classList.remove("is-open", "is-opening");
         card.setAttribute("aria-hidden", "false");
         window.requestAnimationFrame(() => {
           card.classList.add("is-visible");
-          closeButton.focus({ preventScroll: true });
+          const openInside = () => {
+            card.classList.add("is-opening");
+            window.setTimeout(
+              () => {
+                card.classList.add("is-open");
+                closeButton.focus({ preventScroll: true });
+              },
+              prefersReducedMotion ? 0 : 760,
+            );
+          };
+          window.setTimeout(openInside, prefersReducedMotion ? 0 : 180);
         });
       },
       prefersReducedMotion ? 0 : 280,
@@ -179,7 +207,7 @@
   }
   function closeCard() {
     cardOpen = false;
-    card.classList.remove("is-visible");
+    card.classList.remove("is-visible", "is-open", "is-opening");
     card.setAttribute("aria-hidden", "true");
     cardBackdrop.setAttribute("aria-hidden", "true");
     window.setTimeout(
