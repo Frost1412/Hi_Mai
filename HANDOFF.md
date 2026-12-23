@@ -49,9 +49,9 @@ The page is a static GitHub Pages Christmas greeting site built with `index.html
 
 ### Music
 
-- YouTube IFrame API loading starts when the page loads.
-- Playback attempts to start at the 24-second chorus as soon as the player is ready.
-- If the browser blocks audible autoplay, the next tap or click retries playback. The music button also starts playback directly.
+- Desktop loads the YouTube IFrame API and attempts playback at the 24-second chorus.
+- Mobile plays the original instrumental at `assets/mobile-christmas.mp3` through the page’s native audio element.
+- If audible autoplay is blocked, a touch anywhere on the page calls `play()` directly during the tap. The music button also starts playback directly.
 - The music button reflects the player’s actual state. An explicit pause stays in effect until the visitor presses the button again.
 - If a gesture is blocked or the YouTube player fails, a direct link appears.
 - Closing the card does not stop or reload the music.
