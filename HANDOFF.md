@@ -50,11 +50,10 @@ The page is a static GitHub Pages Christmas greeting site built with `index.html
 ### Music
 
 - YouTube IFrame API loading starts when the page loads.
-- Playback attempts to start at chorus timestamp 24 seconds.
-- If seeking is unavailable, playback continues from the beginning.
-- If autoplay is blocked, the music button can resume playback after a user gesture.
-- Opening the card must not call `startMusic()` because that function seeks and can restart the track.
-- `resumeMusic()` is only used when the player is not already playing.
+- Playback attempts to start at the 24-second chorus as soon as the player is ready.
+- If the browser blocks audible autoplay, the next tap or click retries playback. The music button also starts playback directly.
+- The music button reflects the player’s actual state. An explicit pause stays in effect until the visitor presses the button again.
+- If a gesture is blocked or the YouTube player fails, a direct link appears.
 - Closing the card does not stop or reload the music.
 
 ## Assets
@@ -92,6 +91,6 @@ The page is a static GitHub Pages Christmas greeting site built with `index.html
 1. Run `git status --short` and `git log -1 --oneline`.
 2. Start a local server with `python -m http.server 8765` when visual checking is needed.
 3. Keep the card fold in the empty gutter. Do not place right-column text across the fold.
-4. Keep music continuity by avoiding `startMusic()` inside `openCard()`.
+4. Keep playback tied to player readiness and user interaction so opening the card never restarts the track.
 5. Run Prettier, `node --check script.js`, and `git diff --check` before pushing.
 6. Push to `main` and verify the live files with cache-busting requests.
