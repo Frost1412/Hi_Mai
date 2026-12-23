@@ -357,17 +357,6 @@ a:focus-visible {
   box-shadow:
     0 24px 70px rgba(1, 9, 18, 0.42),
     0 0 0 5px rgba(255, 216, 132, 0.1);
-  transition:
-    opacity 0.38s var(--ease),
-    transform 0.45s var(--ease);
-}
-.gate-card.is-leaving {
-  opacity: 0;
-  transform: translateY(12px) scale(0.93) rotateX(7deg);
-  pointer-events: none;
-}
-.gate-card.is-hidden {
-  display: none;
 }
 .gate-ribbon {
   display: flex;
@@ -423,26 +412,6 @@ a:focus-visible {
     rgba(189, 39, 56, 0.3),
     transparent
   );
-}
-.gate-seal {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 12px;
-  border: 3px solid rgba(255, 225, 160, 0.75);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    var(--cranberry-bright),
-    var(--cranberry) 68%,
-    #8b1928
-  );
-  color: var(--gold-pale);
-  box-shadow:
-    0 6px 16px rgba(125, 22, 38, 0.25),
-    0 0 0 5px rgba(189, 39, 56, 0.1);
-  font-size: 1.3rem;
 }
 .gate-kicker {
   margin: 0;
@@ -524,262 +493,6 @@ a:focus-visible {
   width: 34px;
   height: 1px;
   background: rgba(255, 229, 160, 0.55);
-}
-.card-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 18;
-  background: rgba(2, 10, 19, 0.45);
-  backdrop-filter: blur(5px);
-  opacity: 1;
-  transition: opacity 0.35s ease;
-}
-.card-backdrop.is-hidden {
-  display: none;
-}
-.christmas-card {
-  position: fixed;
-  z-index: 20;
-  top: 50%;
-  left: 50%;
-  width: min(940px, calc(100vw - 48px));
-  max-height: min(650px, calc(100svh - 42px));
-  overflow: auto;
-  transform: translate(-50%, -48%) scale(0.92) rotateX(7deg);
-  opacity: 0;
-  border: 11px solid rgba(255, 249, 235, 0.96);
-  border-radius: 22px;
-  background: linear-gradient(165deg, var(--paper), var(--paper-warm));
-  color: var(--ink);
-  box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(242, 197, 109, 0.8);
-  transition:
-    opacity 0.4s var(--ease),
-    transform 0.5s var(--ease);
-}
-.christmas-card.is-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotateX(0);
-}
-.christmas-card.is-hidden {
-  display: none;
-}
-.card-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(260px, 0.82fr) minmax(350px, 1.18fr);
-  grid-template-rows: auto auto 1fr auto;
-  column-gap: clamp(24px, 5vw, 64px);
-  align-items: center;
-  padding: 22px 25px 20px;
-  border: 1px solid rgba(184, 137, 44, 0.54);
-  border-radius: 11px;
-  text-align: center;
-  overflow: hidden;
-}
-.card-inner::before,
-.card-inner::after {
-  content: "✦";
-  position: absolute;
-  color: rgba(189, 39, 56, 0.16);
-  font-size: 4.8rem;
-  line-height: 1;
-}
-.card-inner::before {
-  top: -13px;
-  left: -9px;
-  transform: rotate(-16deg);
-}
-.card-inner::after {
-  right: -9px;
-  bottom: -11px;
-  transform: rotate(16deg);
-}
-.card-top-ornament {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 8px 8px;
-  color: var(--cranberry);
-}
-.card-top-ornament span {
-  height: 1px;
-  flex: 1;
-  background: rgba(189, 39, 56, 0.35);
-}
-.card-top-ornament b {
-  font-size: 0.95rem;
-}
-.card-kicker {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0;
-  color: var(--pine-light);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-style: italic;
-}
-.card-date {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 5px 0 0;
-  color: #b5863c;
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-.card-wreath {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  position: relative;
-  width: min(250px, 100%);
-  height: 210px;
-  margin: auto;
-  border: 24px solid var(--pine);
-  border-right-color: #2e7a5a;
-  border-bottom-color: #24644a;
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 0 4px rgba(77, 157, 111, 0.36),
-    0 7px 15px rgba(37, 76, 51, 0.12);
-}
-.card-wreath::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: rgba(184, 137, 44, 0.72);
-  content: "❄";
-  font-family: var(--display);
-  font-size: 4.5rem;
-  transform: translate(-50%, -50%);
-}
-.wreath-leaf {
-  position: absolute;
-  width: 48px;
-  height: 15px;
-  border-radius: 80% 10%;
-  background: #287252;
-  transform-origin: 0 50%;
-}
-.leaf-1 {
-  left: 1%;
-  top: 16%;
-  transform: rotate(24deg);
-}
-.leaf-2 {
-  right: -16%;
-  top: 18%;
-  transform: rotate(156deg);
-}
-.leaf-3 {
-  left: 13%;
-  bottom: -8%;
-  transform: rotate(62deg);
-}
-.leaf-4 {
-  right: 3%;
-  bottom: -9%;
-  transform: rotate(122deg);
-}
-.leaf-5 {
-  left: -10%;
-  top: 51%;
-  transform: rotate(-40deg);
-}
-.leaf-6 {
-  right: -17%;
-  top: 51%;
-  transform: rotate(214deg);
-}
-.wreath-berry {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--cranberry-bright);
-  box-shadow: 0 1px 5px rgba(137, 18, 30, 0.32);
-}
-.berry-1 {
-  top: 4%;
-  left: 28%;
-}
-.berry-2 {
-  right: 15%;
-  top: 13%;
-}
-.berry-3 {
-  bottom: 7%;
-  left: 22%;
-}
-.wreath-bow {
-  position: absolute;
-  left: 50%;
-  bottom: -31px;
-  color: var(--cranberry);
-  font-size: 2.8rem;
-  transform: translateX(-50%);
-}
-.card-body {
-  grid-column: 2;
-  grid-row: 3;
-  position: relative;
-  z-index: 1;
-  margin-top: 19px;
-}
-.card-body h2 {
-  margin: 0;
-  color: var(--cranberry);
-  font-family: var(--display);
-  font-size: clamp(1.7rem, 6vw, 2.15rem);
-  line-height: 1.06;
-}
-.card-to {
-  margin: 10px 0 12px;
-  color: var(--pine-light);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-style: italic;
-}
-.card-body p:not(.card-to) {
-  margin: 7px auto;
-  color: #4b514c;
-  font-size: 0.84rem;
-  line-height: 1.65;
-}
-.card-footer {
-  grid-column: 2;
-  grid-row: 4;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid rgba(184, 137, 44, 0.32);
-}
-.card-signoff {
-  color: var(--cranberry);
-  font-family: var(--display);
-  font-size: 1rem;
-  font-style: italic;
-}
-.close-btn {
-  padding: 7px 13px;
-  border: 1px solid rgba(184, 137, 44, 0.5);
-  border-radius: 999px;
-  background: rgba(255, 250, 240, 0.7);
-  color: #6d675c;
-  font-size: 0.72rem;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-.close-btn:hover {
-  background: var(--cranberry);
-  color: white;
 }
 .yt-holder {
   position: fixed;
@@ -883,311 +596,8 @@ noscript {
   .page-backdrop {
     background-position: 55% center;
   }
-  .christmas-card {
-    width: min(390px, calc(100vw - 22px));
-    max-height: calc(100svh - 22px);
-    border-width: 7px;
-  }
-  .card-inner {
-    display: flex;
-    flex-direction: column;
-    padding: 17px 18px 16px;
-  }
-  .card-wreath {
-    width: 170px;
-    height: 145px;
-    margin: 13px auto 3px;
-    border-width: 18px;
-  }
-  .card-wreath::after {
-    font-size: 3.2rem;
-  }
-  .wreath-leaf {
-    width: 38px;
-    height: 12px;
-  }
-  .card-body p:not(.card-to) {
-    font-size: 0.78rem;
-  }
-  .card-footer {
-    margin-top: 11px;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gate-card {
-    transition: none;
-  }
-}
-
-/* Pink gift box replacing the seal on the visible cover */
-.gift-box {
-  position: relative;
-  width: 176px;
-  height: 142px;
-  margin: 0 auto 12px;
-  filter: drop-shadow(0 16px 16px rgba(126, 30, 75, 0.26));
-}
-.gift-body,
-.gift-lid,
-.gift-ribbon-vertical,
-.gift-ribbon-horizontal,
-.gift-bow {
-  position: absolute;
-  display: block;
-}
-.gift-body {
-  right: 12%;
-  bottom: 8%;
-  left: 12%;
-  height: 58%;
-  border: 2px solid rgba(255, 224, 238, 0.72);
-  border-radius: 7px 7px 12px 12px;
-  background: linear-gradient(135deg, #f17eae, #c82e70 58%, #8f2456);
-  box-shadow:
-    inset 12px 0 18px rgba(255, 222, 237, 0.22),
-    inset -13px -10px 20px rgba(87, 12, 49, 0.2);
-}
-.gift-body::before {
-  position: absolute;
-  right: 8%;
-  bottom: 10%;
-  left: 8%;
-  height: 2px;
-  border-radius: 50%;
-  background: rgba(255, 235, 244, 0.7);
-  content: "";
-}
-.gift-lid {
-  right: 7%;
-  bottom: 63%;
-  left: 7%;
-  height: 18%;
-  border: 2px solid rgba(255, 228, 239, 0.78);
-  border-radius: 7px;
-  background: linear-gradient(180deg, #ffadd0, #db4d8c 70%, #b52a66);
-  box-shadow: 0 7px 7px rgba(102, 14, 53, 0.2);
-}
-.gift-ribbon-vertical {
-  top: 17%;
-  bottom: 8%;
-  left: 46%;
-  width: 11%;
-  border-right: 1px solid rgba(255, 240, 197, 0.74);
-  border-left: 1px solid rgba(255, 240, 197, 0.74);
-  background: linear-gradient(90deg, #f9d27f, #fff0b7 46%, #d89c42);
-  z-index: 2;
-}
-.gift-ribbon-horizontal {
-  right: 7%;
-  bottom: 38%;
-  left: 7%;
-  height: 10%;
-  border-top: 1px solid rgba(255, 240, 197, 0.7);
-  border-bottom: 1px solid rgba(255, 240, 197, 0.62);
-  background: linear-gradient(180deg, #fff0b7, #e0a348);
-  z-index: 2;
-}
-.gift-bow {
-  top: 0;
-  width: 29%;
-  height: 24%;
-  border: 2px solid rgba(255, 236, 191, 0.75);
-  border-radius: 75% 15% 75% 15%;
-  background: linear-gradient(135deg, #ffb5d3, #cf3977 66%, #8f2456);
-  z-index: 4;
-}
-.gift-bow-left {
-  left: 22%;
-  transform: rotate(26deg);
-}
-.gift-bow-right {
-  right: 22%;
-  transform: rotate(154deg);
-}
-.gift-box::after {
-  position: absolute;
-  top: 11%;
-  left: 50%;
-  width: 19%;
-  height: 15%;
-  border: 2px solid rgba(255, 235, 193, 0.82);
-  border-radius: 50%;
-  background: #eab160;
-  box-shadow: 0 0 0 3px rgba(175, 65, 103, 0.36);
-  content: "";
-  transform: translateX(-50%);
-  z-index: 5;
-}
-.gift-box-gate {
-  width: 188px;
-  height: 154px;
-}
-.gift-box-cover {
-  width: 196px;
-  height: 162px;
-  margin: 22px auto 18px;
-}
-img.gift-box {
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 18px rgba(126, 30, 75, 0.3));
-}
-img.gift-box-gate {
-  width: 230px;
-  height: 170px;
-}
-img.gift-box-cover {
-  width: 238px;
-  height: 178px;
-}
-
-/* Inside spread with a real center fold and a future vertical photo slot */
-.card-inner {
-  padding: 28px 34px 24px;
-  box-shadow: inset 0 0 45px rgba(255, 255, 255, 0.38);
-}
-.card-photo-panel {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  padding: 16px 12px;
-}
-.photo-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: min(246px, 100%);
-  aspect-ratio: 4 / 5;
-  padding: 24px 20px;
-  border: 1px dashed rgba(177, 45, 103, 0.56);
-  border-radius: 14px;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 253, 250, 0.8),
-    rgba(250, 215, 231, 0.66)
-  );
-  box-shadow:
-    inset 0 0 0 7px rgba(255, 249, 239, 0.34),
-    0 10px 26px rgba(116, 35, 75, 0.1);
-  text-align: center;
-}
-.photo-slot-icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 16px;
-  border: 1px solid rgba(177, 45, 103, 0.45);
-  border-radius: 50%;
-  color: #b12d67;
-  font-size: 1.5rem;
-}
-.photo-slot-title {
-  color: #8f2858;
-  font-family: var(--display);
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.25;
-}
-.photo-slot-note {
-  max-width: 150px;
-  margin-top: 9px;
-  color: #966b80;
-  font-size: 0.68rem;
-  line-height: 1.45;
-}
-.card-fold {
-  position: absolute;
-  top: 23px;
-  bottom: 23px;
-  left: 50%;
-  width: 2px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(177, 45, 103, 0.38) 14%,
-    rgba(255, 255, 255, 0.95) 50%,
-    rgba(177, 45, 103, 0.38) 86%,
-    transparent
-  );
-  box-shadow: 0 0 11px rgba(255, 255, 255, 0.68);
-  content: "";
-  pointer-events: none;
-  transform: translateX(-50%);
-  z-index: 4;
-}
-.card-fold::before,
-.card-fold::after {
-  position: absolute;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  border: 1px solid rgba(177, 45, 103, 0.55);
-  border-radius: 50%;
-  background: #fff3f8;
-  content: "";
-  transform: translateX(-50%);
-}
-.card-fold::before {
-  top: 18%;
-}
-.card-fold::after {
-  bottom: 18%;
-}
-.card-body {
-  text-align: left;
-}
-.card-body p:not(.card-to) {
-  max-width: 520px;
-}
-.card-footer {
-  align-self: stretch;
-}
-
-@media (max-width: 720px) {
-  .gift-box-gate {
-    width: 158px;
-    height: 132px;
-  }
-  .gift-box-cover {
-    width: 166px;
-    height: 138px;
-  }
-  img.gift-box-gate {
-    width: 205px;
-    height: 150px;
-  }
-  img.gift-box-cover {
-    width: 212px;
-    height: 158px;
-  }
-  .card-inner {
-    display: flex;
-    flex-direction: column;
-    padding: 18px 16px 16px;
-  }
-  .card-photo-panel {
-    order: 3;
-    padding: 12px 0;
-  }
-  .photo-slot {
-    width: min(190px, 72vw);
-  }
-  .card-fold {
-    display: none;
-  }
-  .card-body {
-    order: 4;
-    text-align: center;
-  }
-  .card-footer {
-    order: 5;
-  }
-}
 @media (max-height: 700px) and (min-width: 721px) {
   .hero-shell {
     padding-top: 38px;
@@ -1205,11 +615,6 @@ img.gift-box-cover {
     padding-top: 15px;
     padding-bottom: 15px;
   }
-  .gate-seal {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 7px;
-  }
   .scene-note {
     display: none;
   }
@@ -1220,13 +625,12 @@ img.gift-box-cover {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* Card-led composition and true opening sequence */
-@media (min-width: 721px) {
+@media (min-width: 1000px) {
   .hero-shell {
     display: grid;
     grid-template-columns: minmax(205px, 0.72fr) minmax(430px, 520px) minmax(
@@ -1281,286 +685,6 @@ img.gift-box-cover {
   }
 }
 
-.christmas-card {
-  width: max-content;
-  max-width: calc(100vw - 24px);
-  max-height: none;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  perspective: 1800px;
-}
-.christmas-card.is-visible {
-  transform: translate(-50%, -50%) scale(1);
-}
-.card-book {
-  position: relative;
-  width: min(455px, calc(100vw - 28px));
-  height: min(600px, calc(100svh - 48px));
-  transform-style: preserve-3d;
-  transition:
-    width 0.86s var(--ease),
-    height 0.86s var(--ease);
-}
-.christmas-card.is-opening .card-book,
-.christmas-card.is-open .card-book {
-  width: min(920px, calc(100vw - 48px));
-  height: min(640px, calc(100svh - 42px));
-}
-.book-cover,
-.card-inside {
-  position: absolute;
-  inset: 0;
-  border: 10px solid rgba(255, 246, 249, 0.96);
-  border-radius: 24px;
-  box-shadow:
-    0 34px 100px rgba(27, 4, 17, 0.56),
-    0 0 0 1px rgba(241, 161, 192, 0.86);
-}
-.book-cover {
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 46px 32px;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(255, 255, 255, 0.56),
-      transparent 28%
-    ),
-    linear-gradient(150deg, #fff4f8 0%, #f9dce8 44%, #e8a9c5 100%);
-  color: #632342;
-  text-align: center;
-  transform-origin: left center;
-  backface-visibility: hidden;
-  transition:
-    transform 0.9s var(--ease),
-    box-shadow 0.9s var(--ease);
-  background-image:
-    linear-gradient(
-      150deg,
-      rgba(255, 244, 248, 0.5),
-      rgba(232, 169, 197, 0.38)
-    ),
-    url("assets/pink-card-ornament.webp");
-  background-position: center, center;
-  background-size:
-    cover,
-    100% 100%;
-}
-.christmas-card.is-opening .book-cover,
-.christmas-card.is-open .book-cover {
-  box-shadow: 0 22px 65px rgba(27, 4, 17, 0.35);
-  transform: rotateY(-166deg);
-}
-.book-cover::after,
-.card-inside::after {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255, 229, 174, 0.82);
-  border-radius: 15px;
-  box-shadow:
-    inset 0 0 0 1px rgba(177, 45, 103, 0.18),
-    0 0 24px rgba(255, 255, 255, 0.28);
-  content: "";
-  pointer-events: none;
-}
-.cover-corner {
-  position: absolute;
-  width: 88px;
-  height: 88px;
-  border: 2px solid rgba(189, 39, 88, 0.42);
-  opacity: 0.86;
-}
-.cover-corner::before,
-.cover-corner::after {
-  position: absolute;
-  color: rgba(189, 39, 88, 0.72);
-  content: "✦";
-  font-size: 1.2rem;
-}
-.cover-corner-left {
-  top: 20px;
-  left: 20px;
-  border-right: 0;
-  border-bottom: 0;
-  border-radius: 18px 0 0;
-}
-.cover-corner-left::before {
-  top: -14px;
-  left: 30px;
-}
-.cover-corner-left::after {
-  top: 30px;
-  left: -12px;
-}
-.cover-corner-right {
-  right: 20px;
-  bottom: 20px;
-  border-top: 0;
-  border-left: 0;
-  border-radius: 0 0 18px;
-}
-.cover-corner-right::before {
-  right: 30px;
-  bottom: -14px;
-}
-.cover-corner-right::after {
-  right: -12px;
-  bottom: 30px;
-}
-.cover-ribbon {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #a42e61;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-.cover-ribbon span {
-  width: 42px;
-  height: 1px;
-  background: rgba(164, 46, 97, 0.46);
-}
-.cover-seal {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  margin: 26px auto 20px;
-  border: 5px solid rgba(255, 226, 238, 0.82);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #f56c9f, #be326d 66%, #85224d);
-  color: #ffeef6;
-  box-shadow:
-    0 12px 26px rgba(139, 34, 79, 0.26),
-    0 0 0 8px rgba(189, 39, 88, 0.1);
-  font-size: 2rem;
-}
-.cover-kicker {
-  margin: 0;
-  color: #a42e61;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.book-cover h2 {
-  margin: 8px 0 13px;
-  color: #8f2858;
-  font-family: var(--display);
-  font-size: clamp(2.25rem, 5vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1;
-}
-.book-cover p:not(.cover-kicker) {
-  max-width: 280px;
-  margin: 0;
-  color: #765267;
-  font-size: 0.86rem;
-  line-height: 1.7;
-}
-.cover-snowflakes {
-  margin-top: 28px;
-  color: #c0497d;
-  font-size: 1.1rem;
-  letter-spacing: 0.08em;
-}
-.card-inside {
-  z-index: 1;
-  min-width: 0;
-  min-height: 0;
-  padding: 16px;
-  overflow: auto;
-  background: linear-gradient(145deg, #fff5f9 0%, #fbddeb 52%, #f4c3d6 100%);
-  color: #4a2336;
-  visibility: hidden;
-  opacity: 0;
-  transform: scale(0.94);
-  transition:
-    opacity 0.52s ease 0.25s,
-    transform 0.72s var(--ease) 0.18s;
-  background-image:
-    linear-gradient(
-      145deg,
-      rgba(255, 245, 249, 0.54),
-      rgba(244, 195, 214, 0.5)
-    ),
-    url("assets/pink-card-ornament.webp");
-  background-position: center, center;
-  background-size:
-    cover,
-    100% 100%;
-}
-.christmas-card.is-opening .card-inside,
-.christmas-card.is-open .card-inside {
-  visibility: visible;
-  opacity: 1;
-  transform: scale(1);
-}
-.card-inside .card-top-ornament {
-  margin: 3px 20px 10px;
-  color: #b12d67;
-}
-.card-inside .card-top-ornament span {
-  background: rgba(177, 45, 103, 0.4);
-}
-.card-inner {
-  height: calc(100% - 33px);
-  min-height: 0;
-  border-color: rgba(177, 45, 103, 0.38);
-  border-radius: 15px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 250, 252, 0.72),
-    rgba(255, 226, 238, 0.48)
-  );
-}
-.card-inner::before,
-.card-inner::after {
-  color: rgba(177, 45, 103, 0.18);
-}
-.card-wreath {
-  border-color: #9f476c;
-  border-right-color: #d16e98;
-  border-bottom-color: #853555;
-  box-shadow:
-    inset 0 0 0 4px rgba(245, 163, 195, 0.42),
-    0 10px 24px rgba(116, 35, 75, 0.18);
-}
-.card-wreath::after {
-  color: rgba(177, 45, 103, 0.7);
-}
-.card-body h2 {
-  color: #a82761;
-}
-.card-to {
-  color: #7f3b61;
-}
-.card-body p:not(.card-to) {
-  color: #5b3e4d;
-}
-.card-footer {
-  border-color: rgba(177, 45, 103, 0.3);
-}
-.card-signoff {
-  color: #a82761;
-}
-.close-btn {
-  border-color: rgba(177, 45, 103, 0.45);
-  color: #82415f;
-}
-.close-btn:hover {
-  background: #b12d67;
-}
-
 @media (max-width: 720px) {
   .hero-shell {
     display: flex;
@@ -1592,51 +716,9 @@ img.gift-box-cover {
   .scene-note {
     margin-top: auto;
   }
-  .christmas-card {
-    max-width: calc(100vw - 14px);
-  }
-  .card-book {
-    width: min(410px, calc(100vw - 18px));
-    height: min(580px, calc(100svh - 26px));
-  }
-  .christmas-card.is-opening .card-book,
-  .christmas-card.is-open .card-book {
-    width: min(640px, calc(100vw - 14px));
-    height: min(620px, calc(100svh - 20px));
-  }
-  .book-cover,
-  .card-inside {
-    border-width: 7px;
-    border-radius: 18px;
-  }
-  .book-cover {
-    padding: 32px 22px;
-  }
-  .cover-seal {
-    width: 78px;
-    height: 78px;
-    margin-top: 20px;
-  }
-  .book-cover h2 {
-    font-size: 2.25rem;
-  }
-  .card-inside {
-    padding: 9px;
-  }
-  .card-inner {
-    height: calc(100% - 28px);
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-book,
-  .book-cover,
-  .card-inside {
-    transition: none;
-  }
-}
-
-/* The visible cover uses the same pink paper as the opening card. */
+/* Pink paper for the greeting card cover. */
 .gate-card {
   position: relative;
   border-color: rgba(255, 213, 230, 0.92);
@@ -1651,13 +733,7 @@ img.gift-box-cover {
   box-shadow:
     0 28px 80px rgba(27, 4, 17, 0.48),
     0 0 0 6px rgba(242, 151, 190, 0.16);
-  transform-style: preserve-3d;
-  transform-origin: left center;
-  backface-visibility: hidden;
-  transition:
-    transform 0.78s var(--ease),
-    opacity 0.72s ease,
-    box-shadow 0.72s ease;
+  background-color: #f8dce8;
   background-image:
     linear-gradient(
       150deg,
@@ -1669,30 +745,6 @@ img.gift-box-cover {
   background-size:
     cover,
     100% 100%;
-}
-.gate-card.is-opening {
-  position: fixed;
-  z-index: 21;
-  top: 50%;
-  left: 50%;
-  width: min(470px, calc(100vw - 28px));
-  height: min(650px, calc(100svh - 42px));
-  margin: 0;
-  transform: translate(-50%, -50%) scale(1.02) rotateY(0deg);
-  pointer-events: none;
-  transition:
-    transform 0.48s var(--ease),
-    opacity 0.72s ease,
-    box-shadow 0.72s ease;
-}
-.gate-card.is-opening.is-flying {
-  box-shadow: 0 20px 60px rgba(27, 4, 17, 0.25);
-  opacity: 0.16;
-  transform: translate(-50%, -50%) scale(1.02) rotateY(-166deg);
-  transition:
-    transform 0.72s var(--ease),
-    opacity 0.72s ease,
-    box-shadow 0.72s ease;
 }
 .gate-ribbon {
   color: #a42e61;
@@ -1715,13 +767,6 @@ img.gift-box-cover {
     transparent
   );
 }
-.gate-seal {
-  border-color: rgba(255, 226, 238, 0.82);
-  background: radial-gradient(circle at 32% 26%, #f56c9f, #be326d 66%, #85224d);
-  box-shadow:
-    0 12px 26px rgba(139, 34, 79, 0.26),
-    0 0 0 8px rgba(189, 39, 88, 0.1);
-}
 .gate-kicker {
   color: #a42e61;
 }
@@ -1740,82 +785,341 @@ img.gift-box-cover {
   color: #8e6077;
 }
 
-@media (max-width: 720px) {
-  .gate-card.is-opening {
-    width: min(420px, calc(100vw - 18px));
-    height: min(560px, calc(100svh - 26px));
-  }
+.gift-box {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: 170px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 18px rgba(126, 30, 75, 0.3));
 }
-@media (prefers-reduced-motion: reduce) {
-  .gate-card {
-    transition: none;
-  }
+.gate-card.is-covered {
+  visibility: hidden;
 }
-/* Keep the fold in the empty gutter between the photo and the greeting. */
-@media (min-width: 721px) {
-  .card-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(44px, 6vw, 82px);
-  }
-  .card-kicker,
-  .card-date,
-  .card-body,
-  .card-footer {
-    padding-left: clamp(14px, 2vw, 26px);
-  }
+
+.christmas-card {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 18px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-@media (max-width: 720px) {
-  .card-kicker,
-  .card-date,
-  .card-body,
-  .card-footer {
-    padding-left: 0;
-  }
+.christmas-card[open] {
+  display: grid;
+  place-items: center;
 }
-/* The supplied memory photo fills the enlarged portrait frame. */
+.christmas-card::backdrop {
+  background: transparent;
+}
+.card-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 8, 24, 0.65);
+  backdrop-filter: blur(7px);
+  pointer-events: none;
+}
+.card-book {
+  position: relative;
+  width: min(924px, 100%);
+  height: min(576px, 76dvh);
+  outline: none;
+  transform-origin: top left;
+}
+.card-pages {
+  --paper-texture:
+    radial-gradient(ellipse at 50% 40%, #fff8f8 20%, transparent 100%),
+    linear-gradient(
+      150deg,
+      rgba(255, 244, 246, 0.55),
+      rgba(247, 218, 228, 0.54)
+    ),
+    url("assets/pink-card-ornament.webp");
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 100%;
+  perspective: 2100px;
+}
+.card-leaf {
+  position: relative;
+  z-index: 1;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+}
+.book-cover,
+.card-photo-page {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.book-cover {
+  pointer-events: none;
+  transform: rotateY(180deg);
+}
+.gate-card.cover-face {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+.cover-face .gate-inner {
+  min-height: 0;
+}
+.cover-face .gift-box {
+  min-height: 0;
+}
+.christmas-card.is-opening .card-page {
+  pointer-events: none;
+}
+
+.card-page {
+  position: relative;
+  min-height: 0;
+  background-color: #fae3eb;
+  background-image: var(--paper-texture);
+  background-size:
+    cover,
+    cover,
+    100% 100%;
+  background-position: center;
+  color: #503a46;
+  box-shadow: 0 24px 64px rgba(28, 8, 20, 0.4);
+}
+.card-page::before,
+.card-page::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.card-page::before {
+  inset: 12px;
+  border: 1px solid rgba(164, 112, 62, 0.36);
+  border-radius: 10px;
+}
+.card-photo-page {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  border-radius: 18px 0 0 18px;
+}
+.card-photo-page::after {
+  inset: 0 0 0 auto;
+  width: 23px;
+  background: linear-gradient(90deg, transparent, rgba(94, 44, 66, 0.15));
+}
 .photo-slot {
   position: relative;
-  width: min(310px, 100%);
+  isolation: isolate;
+  width: min(320px, 100%, calc(57dvh - 42px));
   aspect-ratio: 3 / 4;
-  padding: 0;
+  margin: 0;
   overflow: hidden;
-  border: 2px solid rgba(177, 45, 103, 0.52);
-  background: #f7dce8;
+  border-radius: 10px;
+  background: #e6c6d1;
+  box-shadow:
+    0 0 0 4px #fdf2ed,
+    0 0 0 5px #c79d74,
+    0 15px 35px rgba(107, 47, 74, 0.26);
+}
+.photo-slot-image {
+  /* Frame both people and the bouquet within the source portrait. */
+  position: absolute;
+  top: -78.3%;
+  left: -33.2%;
+  width: 178.4%;
+  height: auto;
+  max-width: none;
+  filter: sepia(0.16) saturate(0.8) brightness(1.06) contrast(0.98);
 }
 .photo-slot::after {
   position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(255, 234, 187, 0.88);
-  box-shadow: inset 0 0 0 1px rgba(177, 45, 103, 0.22);
-  content: "";
-  pointer-events: none;
-  z-index: 2;
-}
-.photo-slot::before {
-  position: absolute;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 219, 232, 0.26),
-    rgba(207, 114, 157, 0.16)
-  );
+  background:
+    radial-gradient(
+      ellipse at 54% 26%,
+      rgba(255, 239, 213, 0.34),
+      transparent 67%
+    ),
+    linear-gradient(155deg, transparent 30%, rgba(132, 61, 93, 0.23));
   content: "";
   mix-blend-mode: soft-light;
   pointer-events: none;
-  z-index: 1;
 }
-.photo-slot-image {
-  display: block;
-  width: 100%;
-  height: 100%;
+.card-letter-page {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(30px, 4.5vw, 58px);
+  border-radius: 0 18px 18px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.card-letter-page::after {
+  inset: 0 auto 0 0;
+  width: 27px;
+  background: linear-gradient(
+    90deg,
+    rgba(94, 44, 66, 0.2),
+    rgba(255, 253, 248, 0.6) 25%,
+    transparent
+  );
+}
+.card-body {
   position: relative;
-  object-fit: cover;
-  object-position: center 52%;
-  filter: sepia(0.1) saturate(0.84) brightness(1.05) contrast(0.94);
-  z-index: 0;
+  margin: auto 0;
 }
+.card-top-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 140px;
+  margin: 0 0 15px;
+  color: #a47649;
+  font-size: 0.76rem;
+}
+.card-top-ornament span {
+  flex: 1;
+  height: 1px;
+  background: rgba(164, 118, 73, 0.5);
+}
+.card-kicker {
+  margin: 0;
+  color: #853b60;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+.card-date {
+  margin: 5px 0 16px;
+  color: #815837;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+.card-body h2 {
+  margin: 0;
+  color: #862d56;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.card-to {
+  margin: 14px 0 10px;
+  color: #7d3b60;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+.card-body > p:not([class]) {
+  margin: 8px 0;
+  font-size: 0.85rem;
+  line-height: 1.68;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(164, 118, 73, 0.36);
+}
+.card-signoff {
+  color: #862d56;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-style: italic;
+}
+.close-btn {
+  padding: 8px 13px;
+  border: 1px solid rgba(134, 45, 86, 0.44);
+  border-radius: 999px;
+  background: rgba(255, 250, 246, 0.8);
+  color: #783252;
+  font-size: 0.75rem;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.close-btn:hover {
+  background: #862d56;
+  color: white;
+}
+.close-btn:focus-visible {
+  outline-color: #862d56;
+}
+
 @media (max-width: 720px) {
+  .gift-box {
+    width: 205px;
+    height: 150px;
+  }
+  .christmas-card {
+    padding: 12px;
+  }
+  .card-book {
+    width: min(420px, 100%);
+    height: auto;
+    border-radius: 17px;
+    box-shadow: 0 20px 52px rgba(28, 8, 20, 0.44);
+  }
+  .card-pages {
+    display: block;
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    border-radius: 17px;
+    perspective: none;
+    scrollbar-width: thin;
+    background-color: #fae3eb;
+    background-image: var(--paper-texture);
+    background-size: 100% 100%;
+    background-attachment: local;
+  }
+  .card-leaf {
+    display: contents;
+  }
+  .book-cover {
+    z-index: 2;
+    opacity: 0;
+    transform: none;
+    transform-origin: top center;
+  }
+  .card-photo-page {
+    position: relative;
+    padding: 27px 24px 18px;
+    border-radius: 17px 17px 0 0;
+  }
   .photo-slot {
-    width: min(270px, 82vw);
+    width: min(242px, 100%);
+  }
+  .card-letter-page {
+    padding: 17px 25px 24px;
+    overflow: visible;
+    border-radius: 0 0 17px 17px;
+  }
+  .card-page::before,
+  .card-page::after {
+    display: none;
+  }
+  .card-page {
+    background: transparent;
+    box-shadow: none;
+  }
+  .card-top-ornament {
+    margin-bottom: 10px;
+  }
+  .card-date {
+    margin-bottom: 12px;
+  }
+  .card-footer {
+    margin-top: 15px;
   }
 }

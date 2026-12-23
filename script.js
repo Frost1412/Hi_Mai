@@ -2,16 +2,22 @@
   const $ = (selector) => document.querySelector(selector);
   const gateCard = $("#gate-card");
   const card = $("#christmas-card");
-  const cardBackdrop = $("#card-backdrop");
+  const cardBook = $(".card-book");
+  const cardPages = $(".card-pages");
+  const cardLeaf = $(".card-leaf");
+  const bookCover = $(".book-cover");
+  const cardShade = $(".card-shade");
   const openButton = $("#open-card-btn");
   const closeButton = $("#close-card-btn");
   const musicButton = $("#music-toggle-btn");
   const musicLabel = $("#music-toggle-label");
   const musicHint = $("#gate-music-hint");
   const fallbackLink = $("#music-fallback-link");
-  const prefersReducedMotion = window.matchMedia(
+  const motionPreference = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
-  ).matches;
+  );
+  const prefersReducedMotion = motionPreference.matches;
+  const stackedCard = window.matchMedia("(max-width: 720px)");
 
   const bulbColors = [
     ["#ffe5a0", "#f7be4f", "rgba(247,190,79,.36)"],
@@ -38,7 +44,6 @@
   }
 
   let musicEnabled = true;
-  let cardOpen = false;
   let ytPlayer = null;
   let ytReady = false;
   let ytFailed = false;
@@ -175,59 +180,137 @@
   updateMusicUI(false);
   loadYoutubeApi();
 
-  function openCard() {
-    cardOpen = true;
-    if (musicEnabled && !musicPlaying) resumeMusic();
-    cardBackdrop.classList.remove("is-hidden");
-    cardBackdrop.setAttribute("aria-hidden", "false");
-    gateCard.classList.add("is-opening");
-    window.setTimeout(
-      () => {
-        if (!cardOpen) return;
-        gateCard.classList.add("is-flying");
-        card.classList.remove("is-hidden");
-        card.classList.add("is-visible", "is-opening", "is-open");
-        card.setAttribute("aria-hidden", "false");
-        window.setTimeout(
-          () => {
-            if (!cardOpen) return;
-            gateCard.classList.add("is-hidden");
-            window.setTimeout(
-              () => closeButton.focus({ preventScroll: true }),
-              prefersReducedMotion ? 0 : 180,
-            );
-          },
-          prefersReducedMotion ? 0 : 720,
-        );
-      },
-      prefersReducedMotion ? 0 : 480,
-    );
+  const coverFace = gateCard.cloneNode(true);
+  coverFace.removeAttribute("id");
+  coverFace.removeAttribute("aria-labelledby");
+  coverFace.classList.add("cover-face");
+  coverFace.querySelectorAll("[id]").forEach((element) => {
+    element.removeAttribute("id");
+  });
+  bookCover.appendChild(coverFace);
+
+  let openingAnimations = [];
+  let closingAnimation;
+
+  function clearOpeningAnimation() {
+    openingAnimations.forEach((animation) => animation.cancel());
+    openingAnimations = [];
+    card.classList.remove("is-opening");
   }
-  function closeCard() {
-    cardOpen = false;
-    card.classList.remove("is-visible", "is-open", "is-opening");
-    card.setAttribute("aria-hidden", "true");
-    cardBackdrop.setAttribute("aria-hidden", "true");
-    window.setTimeout(
-      () => {
-        card.classList.add("is-hidden");
-        cardBackdrop.classList.add("is-hidden");
-        gateCard.classList.remove(
-          "is-hidden",
-          "is-leaving",
-          "is-opening",
-          "is-flying",
-        );
-        openButton.focus({ preventScroll: true });
-      },
-      prefersReducedMotion ? 0 : 360,
+
+  function openCard() {
+    if (card.open) return;
+    if (musicEnabled && !musicPlaying) resumeMusic();
+    card.showModal();
+    cardPages.scrollTop = 0;
+    gateCard.classList.add("is-covered");
+
+    if (motionPreference.matches) return;
+
+    const stacked = stackedCard.matches;
+    const gateBounds = gateCard.getBoundingClientRect();
+    const bookBounds = cardBook.getBoundingClientRect();
+    const pageWidth = stacked ? bookBounds.width : bookBounds.width / 2;
+    const scaleX = gateBounds.width / pageWidth;
+    const scaleY = gateBounds.height / bookBounds.height;
+    // The closed cover sits over the right-hand page of the spread.
+    const pageOffset = bookBounds.width - pageWidth;
+    const startX = gateBounds.left - bookBounds.left - pageOffset * scaleX;
+    const startY = gateBounds.top - bookBounds.top;
+    const liftEasing = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+    const turnEasing = "cubic-bezier(0.45, 0, 0.2, 1)";
+    const liftEnd = 0.38;
+    const timing = { duration: 1060, fill: "both" };
+
+    card.classList.add("is-opening");
+    const bookMotion = cardBook.animate(
+      [
+        {
+          transform: `translate(${startX}px, ${startY}px) scale(${scaleX}, ${scaleY})`,
+          easing: liftEasing,
+        },
+        {
+          transform: `translateX(${-pageOffset / 2}px)`,
+          offset: liftEnd,
+          easing: turnEasing,
+        },
+        { transform: "none" },
+      ],
+      timing,
     );
+    const turnMotion = stacked
+      ? bookCover.animate(
+          [
+            { transform: "perspective(1100px) rotateX(0deg)", opacity: 1 },
+            {
+              transform: "perspective(1100px) rotateX(0deg)",
+              opacity: 1,
+              offset: liftEnd,
+              easing: turnEasing,
+            },
+            {
+              transform: "perspective(1100px) rotateX(-80deg)",
+              opacity: 1,
+              offset: 0.86,
+            },
+            { transform: "perspective(1100px) rotateX(-88deg)", opacity: 0 },
+          ],
+          timing,
+        )
+      : cardLeaf.animate(
+          [
+            { transform: "rotateY(180deg)" },
+            {
+              transform: "rotateY(180deg)",
+              offset: liftEnd,
+              easing: turnEasing,
+            },
+            { transform: "rotateY(0deg)" },
+          ],
+          timing,
+        );
+    openingAnimations = [
+      bookMotion,
+      turnMotion,
+      cardShade.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 320,
+        easing: "ease-out",
+      }),
+    ];
+    bookMotion.onfinish = clearOpeningAnimation;
+  }
+
+  function finishClosingCard() {
+    clearOpeningAnimation();
+    gateCard.classList.remove("is-covered");
+    card.close();
+    closingAnimation?.cancel();
+    closingAnimation = undefined;
+    openButton.focus({ preventScroll: true });
+  }
+
+  function closeCard() {
+    if (!card.open || closingAnimation) return;
+    if (motionPreference.matches) {
+      finishClosingCard();
+      return;
+    }
+    gateCard.classList.remove("is-covered");
+    closingAnimation = card.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 220,
+      easing: "ease-in",
+      fill: "forwards",
+    });
+    closingAnimation.onfinish = finishClosingCard;
   }
   openButton.addEventListener("click", openCard);
   closeButton.addEventListener("click", closeCard);
-  cardBackdrop.addEventListener("click", closeCard);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && cardOpen) closeCard();
+  card.addEventListener("click", (event) => {
+    if (event.target === card) closeCard();
+  });
+  card.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeCard();
   });
 
   const canvas = $("#snow-canvas");

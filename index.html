@@ -110,60 +110,36 @@
       </p>
     </main>
 
-    <div
-      class="card-backdrop is-hidden"
-      id="card-backdrop"
-      aria-hidden="true"
-    ></div>
-    <article
+    <dialog
       id="christmas-card"
-      class="christmas-card is-hidden"
-      role="dialog"
-      aria-modal="true"
+      class="christmas-card"
       aria-labelledby="card-heading"
       aria-describedby="card-message-one"
-      aria-hidden="true"
     >
-      <div class="card-book">
-        <section class="book-cover" aria-hidden="true">
-          <div class="cover-corner cover-corner-left"></div>
-          <div class="cover-corner cover-corner-right"></div>
-          <div class="cover-ribbon">
-            <span></span><b>Gửi riêng cho bạn</b><span></span>
-          </div>
-          <img
-            class="gift-box gift-box-cover"
-            src="assets/pink-gift-box.webp"
-            alt=""
-            aria-hidden="true"
-          />
-          <p class="cover-kicker">Merry Christmas</p>
-          <h2>Gửi Xuân Mai</h2>
-          <p>
-            Một lời chúc nhỏ được gói bằng ánh đèn, tuyết trắng và thật nhiều
-            yêu thương.
-          </p>
-          <div class="cover-snowflakes">✦　❄　✦</div>
-        </section>
-
-        <section class="card-inside">
-          <div class="card-top-ornament" aria-hidden="true">
-            <span></span><b>✦</b><span></span>
-          </div>
-          <div class="card-inner">
-            <p class="card-kicker">Merry Christmas</p>
-            <p class="card-date">25 · 12 · 2026</p>
-            <div class="card-photo-panel">
-              <div class="photo-slot">
+      <div class="card-shade" aria-hidden="true"></div>
+      <div class="card-book" tabindex="-1" autofocus>
+        <div class="card-pages">
+          <div class="card-leaf">
+            <div class="book-cover" aria-hidden="true" inert></div>
+            <div class="card-page card-photo-page">
+              <figure class="photo-slot">
                 <img
                   class="photo-slot-image"
                   src="assets/xuan-mai-memory.jpg"
-                  alt="Memory photo of two people"
+                  width="1536"
+                  height="2048"
+                  alt="Ảnh kỷ niệm của hai người trong trang phục truyền thống, bên bó hoa ly hồng"
                 />
-              </div>
+              </figure>
             </div>
-            <div class="card-fold" aria-hidden="true"></div>
+          </div>
+          <section class="card-page card-letter-page">
             <div class="card-body">
+              <div class="card-top-ornament" aria-hidden="true">
+                <span></span><b>✦</b><span></span>
+              </div>
+              <p class="card-kicker">Merry Christmas</p>
+              <p class="card-date">25 · 12 · 2026</p>
               <h2 id="card-heading">Giáng Sinh An Lành</h2>
               <p class="card-to">Gửi Xuân Mai,</p>
               <p id="card-message-one">
@@ -175,17 +151,17 @@
                 yên, những nụ cười dịu dàng và điều tốt đẹp nhất cho năm mới sắp
                 tới.
               </p>
+              <div class="card-footer">
+                <span class="card-signoff">Thân mến.</span>
+                <button id="close-card-btn" class="close-btn" type="button">
+                  Đóng thiệp
+                </button>
+              </div>
             </div>
-            <div class="card-footer">
-              <span class="card-signoff">Thân mến.</span>
-              <button id="close-card-btn" class="close-btn" type="button">
-                Đóng thiệp
-              </button>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
-    </article>
+    </dialog>
 
     <div class="yt-holder"><div id="yt-player"></div></div>
     <noscript
