@@ -462,25 +462,27 @@
     canvas.height = Math.floor(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const density = motionPreference.matches ? 17000 : 10000;
+    const density = motionPreference.matches ? 13000 : 5200;
+    const minimumFlakes = motionPreference.matches ? 50 : 80;
+    const maximumFlakes = motionPreference.matches ? 100 : 260;
     const flakeCount = Math.max(
-      24,
-      Math.min(140, Math.round((width * height) / density)),
+      minimumFlakes,
+      Math.min(maximumFlakes, Math.round((width * height) / density)),
     );
     if (flakes.length > flakeCount) flakes.length = flakeCount;
     for (let i = 0; i < flakeCount; i += 1) flakes[i] = makeFlake(true);
   }
 
   function makeFlake(initial = false) {
-    const depth = Math.random() ** 2;
+    const depth = Math.random();
     return {
       x: Math.random() * width,
       y: initial ? Math.random() * height : -6,
-      r: 0.55 + depth * 2.25,
+      r: 0.7 + depth * 2.8,
       speed: 12 + depth * 33,
       drift: 6 + depth * 13,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.24 + depth * 0.42,
+      alpha: 0.3 + depth * 0.5,
     };
   }
 
