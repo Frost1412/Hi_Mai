@@ -1,51 +1,97 @@
-﻿# Handoff — Christmas card redesign
+# HANDOFF — Christmas greeting card
 
 ## Repository
 
-- Path: `E:\PersonalProjects\Mai`
+- Workspace: `E:\PersonalProjects\Mai`
 - Remote: `https://github.com/Frost1412/Hi_Mai.git`
 - Branch: `main`
-- Latest pushed commit: run `git log -1 --oneline`
-- Live URL: `https://frost1412.github.io/Hi_Mai/`
+- Latest commit: run `git log -1 --oneline`
+- Live site: `https://frost1412.github.io/Hi_Mai/`
 
-## User's latest request
+## Completed experience
 
-- Move the large title to the sides on desktop so the card becomes the focal point.
-- Keep the title above the card on mobile, but make the card much more prominent.
-- Make the visible initial card pink and lavish.
-- On click, the same initial vertical card should fly to the center, darken the surrounding page, and rotate open before revealing the inside.
-- Music must continue from its current position when the card opens. It must not reload or seek again on card open.
-- Music currently attempts to start at chorus timestamp 24 seconds on page load. If seeking is unavailable it falls back to playing from the beginning.
+The page is a static GitHub Pages Christmas greeting site built with `index.html`, `styles.css`, and `script.js`.
 
-## Current work in the workspace
+### Atmosphere and layout
 
-The latest pink-card opening fix is committed and pushed.
+- Added a generated snowy Christmas village hero background.
+- Added animated garland lights, full-page snowfall, stars, moonlight, and a snow layer near the bottom of the viewport.
+- Desktop layout places the title on the left, the card in the center, and the scene note on the right.
+- Mobile layout keeps the title above the card and gives the card priority.
+- Added responsive sizing and reduced-motion support.
 
-- `styles.css` now contains a pink style override for the visible `gate-card`.
-- `assets/pink-card-ornament.webp` is the generated transparent luxury pink Christmas ornament overlay integrated into the cover and inside card.
-- The inside spread now has a center fold and a vertical photo placeholder on the left for a future Xuân Mai photo.
-- `assets/pink-gift-box.webp` is the generated dimensional pink velvet gift box used on the visible cover and modal cover.
-- The opening timeline now uses a 480 ms fly-in followed by a 720 ms opening sequence, about 1.2 seconds total.
-- The visible cover uses a CSS pink gift box and the opening timeline reveals the inside card behind the flying cover to avoid a blank transition.
-- The gate card has `.is-opening` and `.is-flying` states that move it to the viewport center and rotate it away.
-- `script.js` now shows the dark backdrop immediately, animates the gate card, then reveals the inside card.
-- Music is not stopped or restarted when the card opens. `resumeMusic()` only helps when autoplay was blocked.
-- The existing `christmas-card` modal contains the horizontal inside layout and pink decoration.
+### Card cover
 
-## Validation already done
+- The initial card is a tall pink cover with a luxury stationery style.
+- Replaced the old flat CSS gift box with the generated asset `assets/pink-gift-box.webp`.
+- The gift box uses pink velvet, champagne-gold ribbon, pearls, crystals, and a layered bow.
+- The cover includes pink paper gradients, a luxury ornament overlay, gold inner border, and decorative corners.
+
+### Card opening
+
+- Clicking the initial card darkens and blurs the surrounding scene.
+- The same visible cover moves to the center first, then rotates away to reveal the inside spread.
+- The timeline is about 1.2 seconds total.
+  - 480 ms for the fly-in stage.
+  - 720 ms for the opening stage.
+- The inside card is revealed behind the rotating cover to prevent a blank transition.
+- Escape, backdrop click, and the close button close the card.
+- Focus is returned to the open button after closing.
+
+### Inside spread
+
+- The inside card is a wide pink landscape spread.
+- A center fold line is placed in an empty gutter between the two columns.
+- The left side now contains the supplied vertical photo at `assets/xuan-mai-memory.jpg`.
+- The photo frame is enlarged, keeps its portrait ratio, and has a champagne border.
+- The supplied photo receives a warm pink soft-light filter, gentle saturation adjustment, and slight brightness lift.
+- The right side contains the Vietnamese Christmas greeting and sign-off.
+
+### Music
+
+- YouTube IFrame API loading starts when the page loads.
+- Playback attempts to start at chorus timestamp 24 seconds.
+- If seeking is unavailable, playback continues from the beginning.
+- If autoplay is blocked, the music button can resume playback after a user gesture.
+- Opening the card must not call `startMusic()` because that function seeks and can restart the track.
+- `resumeMusic()` is only used when the player is not already playing.
+- Closing the card does not stop or reload the music.
+
+## Assets
+
+- `assets/christmas-village.webp` — generated snowy village hero background.
+- `assets/pink-card-ornament.webp` — generated transparent luxury pink Christmas ornament frame.
+- `assets/pink-gift-box.webp` — generated transparent dimensional pink gift box.
+- `assets/xuan-mai-memory.jpg` — supplied portrait memory photo used in the left card panel.
+
+## Main files
+
+- `index.html` — page structure, metadata, card content, photo reference, and accessibility attributes.
+- `styles.css` — layout, pink card design, gift box presentation, fold gutter, filters, animation, and responsive rules.
+- `script.js` — music lifecycle, opening and closing sequence, focus behavior, garland generation, and snowfall canvas.
+- `HANDOFF.md` — current state and continuation notes.
+
+## Validation completed
 
 - `node --check script.js` passed.
 - `git diff --check` passed.
-- Local static server returned HTTP 200 for `/`, `/styles.css`, `/script.js`, and `/assets/christmas-village.webp`.
-- A Playwright screenshot attempt was made, but the Chromium browser binary was missing.
-- `npx playwright install chromium` is currently downloading a browser in the background session. Finish or stop it before continuing.
+- Local static server returned HTTP 200 for the HTML, CSS, JavaScript, and all assets.
+- Desktop and mobile screenshots were checked locally.
+- The card opening state was checked with a real headless Chromium interaction.
+- Live GitHub Pages files were compared against local files with cache-busting URLs.
 
-## Next steps
+## GitHub Pages constraints
 
-1. Open the live page and check the card opening on a real device.
-2. If a visual adjustment is needed, start from the latest commit listed above.
-3. Keep the music rule intact. Opening the card must not call `startMusic()` because that seeks and can restart the track.
+- Keep the implementation static. Do not add a backend, database, build requirement, or API key.
+- Keep asset paths relative so project-page hosting continues to work.
+- YouTube autoplay can still be blocked by browser policy. The music control is the fallback.
+- Preserve the supplied photo unless the user asks for a replacement.
 
-## Important behavior details
+## Safe continuation steps
 
-Do not call `startMusic()` from `openCard()`. That function seeks to the chorus timestamp and would restart the track. Use `resumeMusic()` only if the player is not already playing.
+1. Run `git status --short` and `git log -1 --oneline`.
+2. Start a local server with `python -m http.server 8765` when visual checking is needed.
+3. Keep the card fold in the empty gutter. Do not place right-column text across the fold.
+4. Keep music continuity by avoiding `startMusic()` inside `openCard()`.
+5. Run Prettier, `node --check script.js`, and `git diff --check` before pushing.
+6. Push to `main` and verify the live files with cache-busting requests.
